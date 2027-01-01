@@ -60,14 +60,24 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#7189a5;font-size:1
 .player h3{font-size:14px}
 .note{color:var(--muted);font-size:12px;line-height:1.6}
 
-/* VRC MANGA */
-.manga-card{display:grid;grid-template-columns:210px 1fr;gap:28px;align-items:center;padding:24px;border:1px solid #244768;border-radius:12px;background:linear-gradient(115deg,#102943,#091626);overflow:hidden}
-.manga-cover{width:100%;max-width:210px;aspect-ratio:2/3;object-fit:cover;border-radius:9px;border:1px solid #31516f;box-shadow:0 15px 35px #0008}
-.manga-info h3{font-size:27px;margin:12px 0}
-.manga-info p{color:#b1c4d9;font-size:13px;line-height:1.8;max-width:600px}
-.manga-label{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:850}
-.manga-status{display:inline-block;padding:6px 10px;border:1px solid #31516f;border-radius:5px;color:var(--cyan);font-size:10px;margin-top:5px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* VRC MANGA COLLECTION */
+.manga-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.manga-card{min-width:0;overflow:hidden;border:1px solid #244768;border-radius:12px;background:linear-gradient(145deg,#102943,#091626);transition:transform .25s,border-color .25s}
+.manga-card:hover{transform:translateY(-5px);border-color:var(--cyan)}
+.manga-cover-wrap{display:block;overflow:hidden;background:#10213a}
+.manga-cover{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;transition:transform .35s}
+.manga-card:hover .manga-cover{transform:scale(1.035)}
+.manga-info{padding:19px}
+.manga-label{color:var(--cyan);font-size:10px;letter-spacing:1.8px;font-weight:850}
+.manga-info h3{font-size:19px;line-height:1.35;margin:11px 0}
+.manga-status{display:inline-block;padding:6px 9px;border:1px solid #31516f;border-radius:5px;color:var(--cyan);font-size:9px;margin:2px 0 8px}
+.manga-info p{color:#b1c4d9;font-size:12px;line-height:1.7;min-height:82px}
+.manga-info .btn{margin-top:8px}
+
+@media(max-width:900px){
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.manga-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media(max-width:620px){
 header{height:64px}
 .nav{gap:10px}
@@ -80,11 +90,15 @@ header{height:64px}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 .detail{grid-template-columns:95px 1fr;padding:16px;gap:13px}
 .player{padding:0 15px 18px}
-.manga-card{grid-template-columns:110px 1fr;gap:15px;padding:14px}
-.manga-cover{max-width:110px}
-.manga-info h3{font-size:19px}
-.manga-info p{font-size:11px;line-height:1.6}
-.manga-info .btn{padding:12px 13px;font-size:11px}
+.manga-grid{grid-template-columns:1fr;gap:18px}
+.manga-card{display:grid;grid-template-columns:125px 1fr;align-items:center}
+.manga-cover{height:100%;min-height:190px;aspect-ratio:auto}
+.manga-info{padding:13px}
+.manga-info h3{font-size:16px}
+.manga-info p{font-size:11px;line-height:1.55;min-height:0;margin:8px 0}
+.manga-info .btn{padding:11px 12px;font-size:10px}
+.manga-label{font-size:8px;letter-spacing:1px}
+.manga-status{font-size:8px}
 }
 </style>
 </head>
@@ -143,27 +157,66 @@ header{height:64px}
 <div class="grid" id="latestGrid"></div>
 </section>
 
+<!-- VRC STUDIO MANGA COLLECTION -->
 <section class="section" id="manga">
 <div class="section-head">
 <div>
-<h2>📚 VRC Manga</h2>
+<h2>📚 VRC Manga Collection</h2>
 <p class="sub">Original stories from VRC STUDIO.</p>
 </div>
+<span class="count">3 ORIGINAL MANGA</span>
 </div>
 
-<div class="manga-card">
-<a href="https://globalcomix.com/c/the-last-sin-part-1?s=ED1XqPtAOqOSAVdyaXRpbmdKZXN0ZXI5MjM" target="_blank" rel="noopener">
+<div class="manga-grid">
+
+<!-- THE LAST SIN -->
+<article class="manga-card">
+<a class="manga-cover-wrap" href="https://globalcomix.com/c/the-last-sin-part-1?s=ED1XqPtAOqOSAVdyaXRpbmdKZXN0ZXI5MjM" target="_blank" rel="noopener">
 <img class="manga-cover"
 src="https://globalcomix.com/img/processed/comic-cover/49b7002f09e3756bf592b85eaaee3f9e/249161_3db7b31020e2497b4a82be3c4fb8e832_large.webp"
-alt="The Last Sin Part-1 manga cover">
+alt="THE LAST SIN Part 1 cover" loading="lazy">
 </a>
 <div class="manga-info">
-<div class="manga-label">VRC STUDIO ORIGINAL MANGA</div>
+<div class="manga-label">VRC STUDIO ORIGINAL</div>
 <h3>THE LAST SIN — PART 1</h3>
 <span class="manga-status">VOLUME 1 · ENGLISH</span>
-<p>Ren Kurogawa is an ordinary high-school student living a peaceful life with his best friend, Haruto. But everything changes when a mysterious organization known as Horned Dawn kidnaps Haruto for a terrifying ritual. Ren enters a dark world of assassins, supernatural powers and hidden truths. This is the beginning of an assassin.</p>
+<p>Ren Kurogawa lives a peaceful high-school life with his best friend Haruto. But when the mysterious Horned Dawn kidnaps Haruto, Ren is pulled into a dark world of assassins, supernatural powers and hidden truths.</p>
 <a class="btn" href="https://globalcomix.com/c/the-last-sin-part-1?s=ED1XqPtAOqOSAVdyaXRpbmdKZXN0ZXI5MjM" target="_blank" rel="noopener">READ NOW ↗</a>
 </div>
+</article>
+
+<!-- THE COLOR OF YOUR SILENCE -->
+<article class="manga-card">
+<a class="manga-cover-wrap" href="https://globalcomix.com/c/the-color-of-your-silence/r/4a071047-46cc-4fe4-a70f-45847b5b02bc?s=EME_R11yR0CRAVZSQ1N0dWRpbzEyMjAwOQ" target="_blank" rel="noopener">
+<img class="manga-cover"
+src="https://globalcomix-comics-assets-files-thumbnails.nyc3.cdn.digitaloceanspaces.com/58867/14010549_2305d0c1f9f1c098d78fd0681ceddc6a.png"
+alt="THE COLOR OF YOUR SILENCE Part 1 cover" loading="lazy">
+</a>
+<div class="manga-info">
+<div class="manga-label">VRC STUDIO ORIGINAL</div>
+<h3>THE COLOR OF YOUR SILENCE</h3>
+<span class="manga-status">PART 1 · ENGLISH</span>
+<p>A VRC STUDIO original manga. Discover the story of THE COLOR OF YOUR SILENCE in its first release on GlobalComix.</p>
+<a class="btn" href="https://globalcomix.com/c/the-color-of-your-silence/r/4a071047-46cc-4fe4-a70f-45847b5b02bc?s=EME_R11yR0CRAVZSQ1N0dWRpbzEyMjAwOQ" target="_blank" rel="noopener">READ NOW ↗</a>
+</div>
+</article>
+
+<!-- THE WORLD BEYOND ZERO -->
+<article class="manga-card">
+<a class="manga-cover-wrap" href="https://globalcomix.com/c/the-world-beyond-zero?s=ELVlRTbTC0P9AVZSQ1N0dWRpbzEyMjAwOQ" target="_blank" rel="noopener">
+<img class="manga-cover"
+src="https://globalcomix.com/img/processed/comic-cover/49b7002f09e3756bf592b85eaaee3f9e/252573_4ea2ebe830fd9a724c7e303819ffa0d6_large.webp"
+alt="THE WORLD BEYOND ZERO cover" loading="lazy">
+</a>
+<div class="manga-info">
+<div class="manga-label">VRC STUDIO ORIGINAL</div>
+<h3>THE WORLD BEYOND ZERO</h3>
+<span class="manga-status">VOLUME 1 · ENGLISH</span>
+<p>When an entire school is reincarnated into a world of magic and monsters, Reito Kurogane receives an unexpected ability: ZERO. Rejected by others, he begins a journey toward a power beyond the world's understanding.</p>
+<a class="btn" href="https://globalcomix.com/c/the-world-beyond-zero?s=ELVlRTbTC0P9AVZSQ1N0dWRpbzEyMjAwOQ" target="_blank" rel="noopener">READ NOW ↗</a>
+</div>
+</article>
+
 </div>
 </section>
 
