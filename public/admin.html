@@ -2,6 +2,13 @@
 :root{color-scheme:dark;--bg:#071426;--panel:#10233c;--cyan:#75e5ff;--blue:#20baff}*{box-sizing:border-box}body{margin:0;padding:22px;background:radial-gradient(circle at top,#12345a,#050b16 60%);color:#f3f9ff;font:15px system-ui}.box{max-width:760px;margin:auto;background:#0b192b;border:1px solid #244768;border-radius:16px;padding:22px;box-shadow:0 20px 60px #0008}h1{margin:10px 0;color:var(--cyan)}h2{font-size:18px;margin:24px 0 10px}p,small{color:#a9bfd5;line-height:1.5}label{display:block;margin:12px 0 5px;color:#cceeff}input,textarea,select{display:block;width:100%;padding:12px;border-radius:8px;border:1px solid #31516f;background:#071426;color:white;font:inherit}textarea{min-height:85px}button,.btn{padding:11px 15px;border:0;border-radius:8px;background:linear-gradient(110deg,var(--cyan),var(--blue));color:#03101d;font-weight:800;cursor:pointer;margin:8px 6px 4px 0}.secondary{background:#18334f;color:#e8f8ff;border:1px solid #31516f}.danger{background:#512b37;color:#fff}.anime{padding:14px;margin:12px 0;border:1px solid #294968;border-radius:10px;background:#0e2035}.source{border-left:2px solid #20baff;padding-left:12px;margin:12px 0}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:160px}.note{font-size:12px;color:#8fa9c3}.status{color:#75e5ff;font-size:13px;min-height:20px}a{color:var(--cyan)}
 </style></head><body><main class="box"><a href="index.html">← Website</a><h1>VRC Anime Admin</h1><p>Manage your catalogue and publish changes directly to your VRC Anime website.</p>
 <section class="anime"><h2 style="margin-top:0">Direct Save connection</h2><label>Cloudflare Worker URL</label><input id="apiUrl" placeholder="https://your-worker.your-subdomain.workers.dev"><label>Admin key</label><input id="adminKey" type="password" placeholder="Enter your private Admin key"><button id="save">Save to Website</button><div class="note">The Worker URL and key are provided during one-time setup. Do not share your Admin key.</div></section>
+<section class="anime">
+<h2 style="margin-top:0">🔎 Automatic Anime Search</h2>
+<label>Search anime name</label>
+<input id="animeSearch" placeholder="Example: Naruto, One Piece, Suzume">
+<button id="searchAnime">Search Anime</button>
+<div id="searchResults"></div>
+</section>
 <h2>Add anime</h2><label>Anime title</label><input id="title" placeholder="Anime title"><div class="row"><div><label>Genre</label><input id="genre" placeholder="Action, Fantasy"></div><div><label>Poster URL</label><input id="poster" placeholder="https://..."></div></div><label>Description</label><textarea id="description" placeholder="Short description"></textarea><button id="addAnime">Add anime</button><div id="animeList"></div><hr style="border-color:#294968;margin:24px 0"><button class="secondary" id="download">Download backup catalog.json</button><button class="secondary" id="reload">Reload catalogue</button><div class="status" id="status"></div>
 <p class="note">Supported embeds: YouTube, Vimeo, Dailymotion and Internet Archive. Direct MP4/WebM links can play if the host permits browser playback. Only add content you own or are authorized to share; a public link alone does not grant streaming rights.</p></main>
 <script>
@@ -15,5 +22,48 @@ function removeAnime(i){if(confirm('Delete '+items[i].title+' from this catalogu
 function draw(){$('animeList').innerHTML=items.map((a,i)=>`<section class="anime"><b>${esc(a.title||'Untitled')}</b> <span class="note">(${(a.episodes||[]).length} episodes)</span><div class="row"><button onclick="addEpisode(${i})">＋ Add episode / sources</button><button class="secondary" onclick="removeAnime(${i})">Remove anime</button></div>${(a.episodes||[]).map((e,n)=>`<div class="note">Episode ${n+1}: ${esc(e.title||'Episode')} · ${Array.isArray(e.sources)?e.sources.length:1} source(s)</div>`).join('')}</section>`).join('')||'<p>No anime in catalogue yet.</p>';}
 async function saveToWebsite(){const base=$('apiUrl').value.trim().replace(/\/$/,'');const key=$('adminKey').value.trim();if(!base||!/^https:\/\//i.test(base)){alert('Enter your Cloudflare Worker URL first.');return;}if(!key){alert('Enter your Admin key.');return;}const b=$('save');b.disabled=true;b.textContent='Saving…';try{const r=await fetch(base+'/catalog',{method:'PUT',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify(items)});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||('HTTP '+r.status));$('status').textContent='Saved successfully! Your website catalogue is updated.';alert('Saved to VRC Anime!');}catch(e){$('status').textContent='Save failed: '+e.message;alert('Could not save: '+e.message);}finally{b.disabled=false;b.textContent='Save to Website';}}
 function download(){const blob=new Blob([JSON.stringify(items,null,2)],{type:'application/json'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download='catalog.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);$('status').textContent='catalog.json downloaded. Upload it to public/catalog.json on GitHub.';}
+let searchResults=[];
+
+async function searchAnime(){
+const q=$('animeSearch').value.trim();
+if(!q)return alert('Anime name likho');
+
+$('searchResults').innerHTML='<p>Searching anime...</p>';
+
+try{
+const r=await fetch('https://api.jikan.moe/v4/anime?q='+encodeURIComponent(q)+'&limit=10');
+if(!r.ok)throw Error('Search failed. Try again.');
+const data=await r.json();
+searchResults=data.data||[];
+
+$('searchResults').innerHTML=searchResults.map((a,i)=>`
+<div class="anime">
+<b>${esc(a.title_english||a.title)}</b>
+<p>${esc((a.genres||[]).map(g=>g.name).join(', '))}</p>
+<button class="importAnime" data-index="${i}">Import Anime</button>
+</div>`).join('')||'<p>No anime found.</p>';
+
+}catch(e){
+$('searchResults').innerHTML='<p>Search failed. Please try again later.</p>';
+}
+}
+
+function importAnime(i){
+const a=searchResults[i];
+if(!a)return;
+$('title').value=a.title_english||a.title||'';
+$('genre').value=(a.genres||[]).map(g=>g.name).join(', ');
+$('poster').value=a.images?.jpg?.large_image_url||a.images?.jpg?.image_url||'';
+$('description').value=a.synopsis||'';
+$('status').textContent='Anime details imported! Now tap Add anime.';
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+$('searchAnime').onclick=searchAnime;
+
+$('searchResults').onclick=function(e){
+const b=e.target.closest('.importAnime');
+if(b)importAnime(Number(b.dataset.index));
+};
 $('addAnime').onclick=addAnime;$('download').onclick=download;$('reload').onclick=load;$('save').onclick=saveToWebsite;load();
 </script></body></html>
