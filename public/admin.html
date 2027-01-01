@@ -7,32 +7,10 @@
 <meta name="theme-color" content="#071426">
 <title>VRC Anime Admin</title>
 <style>
-:root{color-scheme:dark;--bg:#071426;--panel:#10233c;--cyan:#75e5ff;--blue:#20baff}
-*{box-sizing:border-box}
-body{margin:0;padding:22px;background:radial-gradient(circle at top,#12345a,#050b16 60%);color:#f3f9ff;font:15px system-ui}
-.box{max-width:760px;margin:auto;background:#0b192b;border:1px solid #244768;border-radius:16px;padding:22px;box-shadow:0 20px 60px #0008}
-h1{margin:10px 0;color:var(--cyan)}
-h2{font-size:18px;margin:24px 0 10px}
-p,small{color:#a9bfd5;line-height:1.5}
-label{display:block;margin:12px 0 5px;color:#cceeff}
-input,textarea,select{display:block;width:100%;padding:12px;border-radius:8px;border:1px solid #31516f;background:#071426;color:white;font:inherit}
-textarea{min-height:85px}
-button,.btn{padding:11px 15px;border:0;border-radius:8px;background:linear-gradient(110deg,var(--cyan),var(--blue));color:#03101d;font-weight:800;cursor:pointer;margin:8px 6px 4px 0}
-button:disabled{opacity:.5;cursor:not-allowed}
-.secondary{background:#18334f;color:#e8f8ff;border:1px solid #31516f}
-.danger{background:#512b37;color:#fff}
-.editbox{padding:14px;margin-top:12px;border:1px solid var(--cyan);border-radius:10px;background:#091a2d}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.row>*{flex:1;min-width:160px}
-.note{font-size:12px;color:#8fa9c3}
-.status{color:#75e5ff;font-size:13px;min-height:20px}
-a{color:var(--cyan)}
-.anime{padding:14px;margin:12px 0;border:1px solid #294968;border-radius:10px;background:#0e2035}
-.source{border-left:2px solid #20baff;padding-left:12px;margin:12px 0}
+:root{color-scheme:dark;--bg:#071426;--panel:#10233c;--cyan:#75e5ff;--blue:#20baff}*{box-sizing:border-box}body{margin:0;padding:22px;background:radial-gradient(circle at top,#12345a,#050b16 60%);color:#f3f9ff;font:15px system-ui}.box{max-width:760px;margin:auto;background:#0b192b;border:1px solid #244768;border-radius:16px;padding:22px;box-shadow:0 20px 60px #0008}h1{margin:10px 0;color:var(--cyan)}h2{font-size:18px;margin:24px 0 10px}p,small{color:#a9bfd5;line-height:1.5}label{display:block;margin:12px 0 5px;color:#cceeff}input,textarea,select{display:block;width:100%;padding:12px;border-radius:8px;border:1px solid #31516f;background:#071426;color:white;font:inherit}textarea{min-height:85px}button,.btn{padding:11px 15px;border:0;border-radius:8px;background:linear-gradient(110deg,var(--cyan),var(--blue));color:#03101d;font-weight:800;cursor:pointer;margin:8px 6px 4px 0}.secondary{background:#18334f;color:#e8f8ff;border:1px solid #31516f}.danger{background:#512b37;color:#fff}.anime{padding:14px;margin:12px 0;border:1px solid #294968;border-radius:10px;background:#0e2035}.source{border-left:2px solid #20baff;padding-left:12px;margin:12px 0}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:160px}.note{font-size:12px;color:#8fa9c3}.status{color:#75e5ff;font-size:13px;min-height:20px}a{color:var(--cyan)}
 </style>
 </head>
 <body>
-
 <main class="box">
 <a href="index.html">← Website</a>
 <h1>VRC Anime Admin</h1>
@@ -45,7 +23,7 @@ a{color:var(--cyan)}
 <label>Admin key</label>
 <input id="adminKey" type="password" placeholder="Enter your private Admin key">
 <button id="save">Save to Website</button>
-<div class="note">Do not share your private Admin key.</div>
+<div class="note">The Worker URL and key are provided during one-time setup. Do not share your Admin key.</div>
 </section>
 
 <section class="anime">
@@ -59,75 +37,95 @@ a{color:var(--cyan)}
 <h2>Add anime</h2>
 <label>Anime title</label>
 <input id="title" placeholder="Anime title">
-
 <div class="row">
-<div>
-<label>Genre</label>
-<input id="genre" placeholder="Action, Fantasy">
+<div><label>Genre</label><input id="genre" placeholder="Action, Fantasy"></div>
+<div><label>Poster URL</label><input id="poster" placeholder="https://..."></div>
 </div>
-<div>
-<label>Poster URL</label>
-<input id="poster" placeholder="https://...">
-</div>
-</div>
-
 <label>Description</label>
 <textarea id="description" placeholder="Short description"></textarea>
 <button id="addAnime">Add anime</button>
 
-<hr style="border-color:#294968;margin:24px 0">
-
-<h2>📚 Your Anime Catalogue</h2>
-<p class="note">Use EDIT to change details. Then press Save to Website to publish your changes.</p>
 <div id="animeList"></div>
-
 <hr style="border-color:#294968;margin:24px 0">
-
 <button class="secondary" id="download">Download backup catalog.json</button>
 <button class="secondary" id="reload">Reload catalogue</button>
 <div class="status" id="status"></div>
 
-<p class="note">Supported embeds: YouTube, Vimeo, Dailymotion and Internet Archive. Direct MP4/WebM links can play if the host permits browser playback. Only add content you own or are authorized to share.</p>
+<p class="note">Supported embeds: YouTube, Vimeo, Dailymotion and Internet Archive. Direct MP4/WebM links can play if the host permits browser playback. Only add content you own or are authorized to share; a public link alone does not grant streaming rights.</p>
 </main>
 
 <script>
 const $=id=>document.getElementById(id);
 let items=[];
-let editingIndex=-1;
 let searchResults=[];
+let catalogueLoaded=false;
+
+const DEFAULT_API='https://vrc-anime-api.m48cfz74gb.workers.dev/';
+
+function getBase(){
+return $('apiUrl').value.trim().replace(/\/+$/,'');
+}
+
+function rememberAPI(){
+const base=getBase();
+if(base)localStorage.setItem('vrc_api_url',base);
+}
 
 async function load(){
-try{
-let d=null;
-const base=$('apiUrl').value.trim().replace(/\/$/,'');
-if(base){
-try{
-const live=await fetch(base+'/catalog?updated='+Date.now());
-if(live.ok)d=await live.json();
-}catch(e){}
+const savedURL=localStorage.getItem('vrc_api_url');
+
+if(!$('apiUrl').value.trim()){
+$('apiUrl').value=savedURL||DEFAULT_API;
 }
-if(!Array.isArray(d)){
-const r=await fetch('/catalog.json?updated='+Date.now());
-if(!r.ok)throw Error();
-d=await r.json();
-}
-$('status').textContent=`Loaded ${Array.isArray(d)?d.length:0} anime.`;
-items=Array.isArray(d)?d:[];
-editingIndex=-1;
+
+const base=getBase();
+
+try{
+$('status').textContent='Loading catalogue from Cloudflare...';
+
+if(!base)throw Error('Worker URL missing');
+
+const live=await fetch(base+'/catalog?updated='+Date.now(),{
+cache:'no-store'
+});
+
+if(!live.ok)throw Error('Worker HTTP '+live.status);
+
+const data=await live.json();
+
+let catalogue=Array.isArray(data)?data:
+(Array.isArray(data.catalog)?data.catalog:null);
+
+if(!Array.isArray(catalogue))throw Error('Invalid catalogue response');
+
+items=catalogue;
+catalogueLoaded=true;
+rememberAPI();
+
+$('status').textContent='Loaded '+items.length+' anime from Cloudflare.';
+
 }catch(e){
-items=[];
-$('status').textContent='Could not load catalogue. Check catalog.json.';
+
+catalogueLoaded=false;
+
+$('status').textContent='Could not load catalogue: '+e.message+'. Existing data is protected. Do not save.';
+
 }
+
 draw();
 }
 
 function esc(s=''){
-return String(s).replace(/[&<>"']/g,c=>({
-'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-}[c]));
+return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
 function addAnime(){
+
+if(!catalogueLoaded){
+alert('Catalogue not loaded. Reload first.');
+return;
+}
+
 if(!$('title').value.trim())return alert('Enter anime title');
 
 items.push({
@@ -139,37 +137,9 @@ episodes:[]
 });
 
 ['title','genre','poster','description'].forEach(x=>$(x).value='');
+
 draw();
-$('status').textContent='Anime added. Remember to Save to Website.';
-}
-
-function editAnime(i){
-if(!items[i])return;
-editingIndex=i;
-draw();
-const form=$('editForm'+i);
-if(form)form.scrollIntoView({behavior:'smooth',block:'center'});
-}
-
-function cancelEdit(){
-editingIndex=-1;
-draw();
-}
-
-function updateAnime(i){
-if(!items[i])return;
-
-const title=$('editTitle'+i).value.trim();
-if(!title)return alert('Anime title cannot be empty.');
-
-items[i].title=title;
-items[i].genre=$('editGenre'+i).value.trim();
-items[i].poster=$('editPoster'+i).value.trim();
-items[i].description=$('editDescription'+i).value.trim();
-
-editingIndex=-1;
-draw();
-$('status').textContent='Anime details updated locally. Now press Save to Website.';
+$('status').textContent='Anime added. Add episodes below.';
 }
 
 function addEpisode(i){
@@ -190,7 +160,6 @@ sources.push({name:providerName(url.trim()),url:url.trim()});
 items[i].episodes=Array.isArray(items[i].episodes)?items[i].episodes:[];
 items[i].episodes.push({title:title.trim(),sources});
 draw();
-$('status').textContent='Episode added. Press Save to Website to publish.';
 }
 
 function providerName(url){
@@ -207,87 +176,74 @@ return'Other server';
 function removeAnime(i){
 if(confirm('Delete '+items[i].title+' from this catalogue?')){
 items.splice(i,1);
-if(editingIndex===i)editingIndex=-1;
-else if(editingIndex>i)editingIndex--;
 draw();
-$('status').textContent='Anime removed locally. Press Save to Website to publish.';
 }
 }
 
+function editAnime(i){
+const a=items[i];
+
+const title=prompt('Anime title',a.title||'');
+if(title===null)return;
+
+const genre=prompt('Genre',a.genre||'');
+if(genre===null)return;
+
+const poster=prompt('Poster URL',a.poster||'');
+if(poster===null)return;
+
+const description=prompt('Description',a.description||'');
+if(description===null)return;
+
+a.title=title.trim();
+a.genre=genre.trim();
+a.poster=poster.trim();
+a.description=description.trim();
+
+draw();
+$('status').textContent='Anime updated. Tap Save to Website to publish.';
+}
+
 function draw(){
+
+if(!catalogueLoaded){
+$('animeList').innerHTML='<p>Catalogue not loaded. Existing data has not been changed.</p>';
+return;
+}
+
 $('animeList').innerHTML=items.map((a,i)=>`
 <section class="anime">
 <b>${esc(a.title||'Untitled')}</b>
 <span class="note">(${(a.episodes||[]).length} episodes)</span>
-
 <div class="row">
-<button class="editButton" data-index="${i}">✏️ EDIT</button>
-<button class="episodeButton secondary" data-index="${i}">＋ Add episode / sources</button>
-<button class="removeButton danger" data-index="${i}">Remove anime</button>
+<button onclick="addEpisode(${i})">＋ Add episode / sources</button>
+<button class="secondary" onclick="editAnime(${i})">✏️ EDIT</button>
+<button class="danger" onclick="removeAnime(${i})">Remove anime</button>
 </div>
-
-${editingIndex===i?`
-<div class="editbox" id="editForm${i}">
-<h3>✏️ Edit Anime Details</h3>
-
-<label>Anime title</label>
-<input id="editTitle${i}" value="${esc(a.title||'')}">
-
-<label>Genre</label>
-<input id="editGenre${i}" value="${esc(a.genre||'')}">
-
-<label>Poster URL</label>
-<input id="editPoster${i}" value="${esc(a.poster||'')}">
-
-<label>Description</label>
-<textarea id="editDescription${i}">${esc(a.description||'')}</textarea>
-
-<button class="updateButton" data-index="${i}">💾 Save Changes</button>
-<button class="cancelButton secondary">Cancel</button>
-</div>
-`:''}
-
 ${(a.episodes||[]).map((e,n)=>`
-<div class="note">Episode ${n+1}: ${esc(e.title||'Episode')} · ${Array.isArray(e.sources)?e.sources.length:(e.url?1:0)} source(s)</div>
+<div class="note">Episode ${n+1}: ${esc(e.title||'Episode')} · ${Array.isArray(e.sources)?e.sources.length:1} source(s)</div>
 `).join('')}
 </section>
 `).join('')||'<p>No anime in catalogue yet.</p>';
-
-$('animeList').querySelectorAll('.editButton').forEach(b=>{
-b.onclick=()=>editAnime(Number(b.dataset.index));
-});
-
-$('animeList').querySelectorAll('.episodeButton').forEach(b=>{
-b.onclick=()=>addEpisode(Number(b.dataset.index));
-});
-
-$('animeList').querySelectorAll('.removeButton').forEach(b=>{
-b.onclick=()=>removeAnime(Number(b.dataset.index));
-});
-
-$('animeList').querySelectorAll('.updateButton').forEach(b=>{
-b.onclick=()=>updateAnime(Number(b.dataset.index));
-});
-
-$('animeList').querySelectorAll('.cancelButton').forEach(b=>{
-b.onclick=cancelEdit;
-});
 }
 
 async function saveToWebsite(){
-const base=$('apiUrl').value.trim().replace(/\/$/,'');
+
+if(!catalogueLoaded){
+alert('Catalogue load nahi hua. Save blocked to protect existing anime.');
+return;
+}
+
+const base=getBase();
 const key=$('adminKey').value.trim();
 
 if(!base||!/^https:\/\//i.test(base)){
 alert('Enter your Cloudflare Worker URL first.');
 return;
 }
+
 if(!key){
 alert('Enter your Admin key.');
-return;
-}
-if(editingIndex!==-1){
-alert('Please save or cancel your current Edit Anime form first.');
 return;
 }
 
@@ -306,10 +262,14 @@ body:JSON.stringify(items)
 });
 
 const d=await r.json().catch(()=>({}));
+
 if(!r.ok)throw Error(d.error||('HTTP '+r.status));
+
+rememberAPI();
 
 $('status').textContent='Saved successfully! Your website catalogue is updated.';
 alert('Saved to VRC Anime!');
+
 }catch(e){
 $('status').textContent='Save failed: '+e.message;
 alert('Could not save: '+e.message);
@@ -320,6 +280,11 @@ b.textContent='Save to Website';
 }
 
 function download(){
+if(!catalogueLoaded){
+alert('Catalogue not loaded. Backup unavailable.');
+return;
+}
+
 const blob=new Blob([JSON.stringify(items,null,2)],{type:'application/json'});
 const u=URL.createObjectURL(blob);
 const a=document.createElement('a');
@@ -327,7 +292,7 @@ a.href=u;
 a.download='catalog.json';
 a.click();
 setTimeout(()=>URL.revokeObjectURL(u),1000);
-$('status').textContent='catalog.json downloaded. Upload it to public/catalog.json on GitHub.';
+$('status').textContent='catalog.json downloaded.';
 }
 
 async function searchAnime(){
@@ -375,6 +340,9 @@ $('searchResults').onclick=function(e){
 const b=e.target.closest('.importAnime');
 if(b)importAnime(Number(b.dataset.index));
 };
+
+$('apiUrl').value=localStorage.getItem('vrc_api_url')||DEFAULT_API;
+$('apiUrl').addEventListener('change',rememberAPI);
 
 $('addAnime').onclick=addAnime;
 $('download').onclick=download;
