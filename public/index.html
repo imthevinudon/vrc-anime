@@ -6,914 +6,274 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#070b16">
 <title>VRC Anime — Enter Another World</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  --bg:#050914;
-  --surface:rgba(255,255,255,.055);
-  --panel:rgba(255,255,255,.075);
-  --blue:#20baff;
-  --cyan:#80eaff;
-  --white:#f4f8ff;
-  --muted:#91a7c2;
-  --line:rgba(255,255,255,.12);
-  --glass:rgba(255,255,255,.07);
-  --glow:0 0 35px rgba(32,186,255,.2);
-  --shadow:0 15px 50px rgba(0,0,0,.3);
+--bg:#050914;--surface:rgba(255,255,255,.055);
+--blue:#20baff;--cyan:#80eaff;--white:#f4f8ff;
+--muted:#91a7c2;--line:rgba(255,255,255,.12);
+--shadow:0 15px 50px rgba(0,0,0,.3)
 }
-
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:100px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{
-  background:
-    radial-gradient(ellipse at 10% 5%,rgba(32,186,255,.13),transparent 35%),
-    radial-gradient(ellipse at 90% 45%,rgba(85,85,255,.10),transparent 35%),
-    var(--bg);
-  color:var(--white);
-  font-family:Inter,Arial,sans-serif;
-  min-height:100vh;
-  overflow-x:hidden;
+background:radial-gradient(ellipse at 10% 5%,rgba(32,186,255,.12),transparent 35%),radial-gradient(ellipse at 90% 45%,rgba(85,85,255,.09),transparent 35%),var(--bg);
+color:var(--white);font-family:Inter,Arial,sans-serif;min-height:100vh;overflow-x:hidden
 }
-button,input{font:inherit}
-button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-.hidden{display:none!important}
-.container{width:min(1400px,92%);margin:auto}
-
-/* HEADER */
-
-header{
-  position:sticky;
-  top:0;
-  z-index:100;
-  background:rgba(5,11,22,.65);
-  backdrop-filter:blur(30px) saturate(180%);
-  -webkit-backdrop-filter:blur(30px) saturate(180%);
-  border-bottom:1px solid var(--line);
-  box-shadow:0 8px 35px rgba(0,0,0,.2);
-}
-
-.navbar{
-  min-height:76px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:25px;
-}
-
-.logo{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-size:23px;
-  font-weight:900;
-  letter-spacing:-1px;
-  white-space:nowrap;
-}
-
-.logo-icon{
-  width:40px;height:40px;
-  border-radius:14px;
-  display:grid;
-  place-items:center;
-  color:#00111e;
-  background:linear-gradient(135deg,#fff,var(--cyan) 35%,var(--blue));
-  box-shadow:0 0 28px rgba(32,186,255,.35),inset 0 1px 4px #fff;
-}
-
+button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+.hidden{display:none!important}.container{width:min(1400px,92%);margin:auto}
+header{position:sticky;top:0;z-index:100;background:rgba(5,11,22,.72);backdrop-filter:blur(25px) saturate(170%);-webkit-backdrop-filter:blur(25px) saturate(170%);border-bottom:1px solid var(--line)}
+.navbar{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900;letter-spacing:-1px;white-space:nowrap}
+.logo-icon{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;color:#00111e;background:linear-gradient(135deg,#fff,var(--cyan),var(--blue));box-shadow:0 0 25px #20baff55}
 .logo span{color:var(--cyan)}
-
-.nav-links{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.nav-links a{
-  color:#b2c1d5;
-  font-size:12px;
-  font-weight:700;
-  padding:11px 15px;
-  border-radius:30px;
-  transition:.25s;
-}
-
-.nav-links a:hover,.nav-links a.active{
-  color:white;
-  background:rgba(255,255,255,.1);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.16);
-}
-
-.search-box{
-  display:flex;
-  align-items:center;
-  gap:9px;
-  width:230px;
-  padding:12px 15px;
-  border:1px solid var(--line);
-  border-radius:30px;
-  background:rgba(255,255,255,.07);
-  backdrop-filter:blur(20px);
-  -webkit-backdrop-filter:blur(20px);
-  box-shadow:inset 0 1px 2px rgba(255,255,255,.1);
-  transition:.25s;
-}
-
-.search-box:focus-within{
-  border-color:rgba(128,234,255,.65);
-  box-shadow:0 0 25px rgba(32,186,255,.15);
-}
-
-.search-box input{
-  width:100%;
-  min-width:0;
-  color:white;
-  background:none;
-  border:0;
-  outline:0;
-  font-size:12px;
-}
-
+.nav-links{display:flex;align-items:center;gap:8px}
+.nav-links a{color:#b2c1d5;font-size:12px;font-weight:700;padding:11px 14px;border-radius:25px}
+.nav-links a:hover,.nav-links a.active{color:white;background:rgba(255,255,255,.1)}
+.search-box{display:flex;align-items:center;gap:9px;width:220px;padding:12px 15px;border:1px solid var(--line);border-radius:30px;background:rgba(255,255,255,.07)}
+.search-box input{width:100%;min-width:0;color:white;background:none;border:0;outline:0;font-size:12px}
 .search-box input::placeholder{color:#8296b0}
 
-/* HERO */
-
-.hero{
-  position:relative;
-  min-height:590px;
-  display:flex;
-  align-items:center;
-  overflow:hidden;
-  isolation:isolate;
-  background:#08172b;
-}
-
-.hero-backdrop{
-  position:absolute;
-  inset:-35px;
-  z-index:-2;
-  background-size:cover;
-  background-position:center 30%;
-  filter:blur(5px);
-  opacity:.55;
-  transform:scale(1.06);
-  transition:background-image .5s;
-}
-
-.hero::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:-1;
-  background:
-    linear-gradient(90deg,#050914 0%,rgba(5,9,20,.88) 37%,rgba(5,9,20,.28) 100%),
-    linear-gradient(0deg,#050914 0%,transparent 70%);
-}
-
-.hero-content{
-  width:min(1400px,92%);
-  margin:auto;
-  padding:85px 0 105px;
-  position:relative;
-  z-index:2;
-}
-
-.hero-tag{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  padding:10px 15px;
-  border:1px solid rgba(128,234,255,.35);
-  background:rgba(32,186,255,.12);
-  backdrop-filter:blur(20px);
-  -webkit-backdrop-filter:blur(20px);
-  color:var(--cyan);
-  border-radius:30px;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:1.5px;
-  margin-bottom:23px;
-  box-shadow:inset 0 1px 2px rgba(255,255,255,.16);
-}
-
-.hero h1{
-  max-width:750px;
-  font-size:clamp(40px,6vw,82px);
-  line-height:1.04;
-  letter-spacing:-3px;
-  font-weight:900;
-  text-shadow:0 5px 30px #000;
-}
-
+/* HOMEPAGE HERO */
+.hero{position:relative;min-height:560px;display:flex;align-items:center;overflow:hidden;isolation:isolate;background:#08172b}
+.hero-backdrop{position:absolute;inset:-30px;z-index:-2;background-size:cover;background-position:center 30%;filter:blur(5px);opacity:.55;transform:scale(1.06)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#050914 0%,rgba(5,9,20,.88) 37%,rgba(5,9,20,.25) 100%),linear-gradient(0deg,#050914,transparent 70%)}
+.hero-content{width:min(1400px,92%);margin:auto;padding:80px 0 95px;position:relative;z-index:2}
+.hero-tag{display:inline-flex;padding:10px 15px;border:1px solid #80eaff55;background:#20baff18;color:var(--cyan);border-radius:30px;font-size:10px;font-weight:800;letter-spacing:1.5px;margin-bottom:22px}
+.hero h1{max-width:750px;font-size:clamp(40px,6vw,80px);line-height:1.04;letter-spacing:-3px;font-weight:900}
 .hero h1 span{color:var(--cyan)}
-
-.hero-description{
-  max-width:560px;
-  margin:20px 0;
-  color:#c0ccdc;
-  font-size:14px;
-  line-height:1.9;
-}
-
-.hero-meta{
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-  align-items:center;
-  color:#d0d9e8;
-  font-size:11px;
-  margin-bottom:28px;
-}
-
-.hero-meta span{
-  padding-right:12px;
-  border-right:1px solid #62748b;
-}
+.hero-description{max-width:560px;margin:20px 0;color:#c0ccdc;font-size:14px;line-height:1.9}
+.hero-meta{display:flex;flex-wrap:wrap;gap:12px;color:#d0d9e8;font-size:11px;margin-bottom:26px}
+.hero-meta span{padding-right:12px;border-right:1px solid #62748b}
 .hero-meta span:last-child{border:0}
-
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 22px;border-radius:30px;border:1px solid transparent;font-size:12px;font-weight:800;transition:.2s}
+.btn-primary{color:#00111d;background:linear-gradient(135deg,#baf5ff,var(--cyan),var(--blue));border-color:#ffffff70;box-shadow:0 6px 25px #20baff44}
+.btn-primary:hover{transform:translateY(-3px)}
+.btn-outline{color:white;border-color:var(--line);background:#ffffff12}
+.btn-outline:hover{background:#ffffff25;border-color:var(--cyan)}
 
-.btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
-  padding:14px 23px;
-  border-radius:30px;
-  border:1px solid transparent;
-  font-size:12px;
-  font-weight:800;
-  transition:.25s;
-  backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
-}
-
-.btn-primary{
-  color:#00111d;
-  background:linear-gradient(135deg,#baf5ff,var(--cyan),var(--blue));
-  border-color:rgba(255,255,255,.45);
-  box-shadow:0 6px 28px rgba(32,186,255,.28),inset 0 1px 2px #fff;
-}
-
-.btn-primary:hover{
-  transform:translateY(-3px);
-  box-shadow:0 0 38px rgba(32,186,255,.42);
-}
-
-.btn-outline{
-  color:white;
-  border-color:var(--line);
-  background:rgba(255,255,255,.09);
-  box-shadow:inset 0 1px 2px rgba(255,255,255,.12);
-}
-
-.btn-outline:hover{
-  background:rgba(255,255,255,.16);
-  border-color:var(--cyan);
-}
-
-/* SECTIONS */
-
-.section{padding:42px 0 28px}
-
-.section-heading{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  margin-bottom:23px;
-}
-
-.section-title{
-  font-size:23px;
-  font-weight:900;
-  letter-spacing:-.7px;
-}
-
+/* HOME SECTIONS */
+.section{padding:40px 0 28px}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:22px}
+.section-title{font-size:23px;font-weight:900;letter-spacing:-.7px}
 .section-title span{color:var(--cyan)}
 .section-subtitle{color:var(--muted);font-size:11px;margin-top:7px}
 .view-all{color:var(--cyan);font-size:11px;font-weight:800}
-
-/* FILTERS */
-
-.filters{
-  display:flex;
-  gap:9px;
-  overflow-x:auto;
-  padding:3px 0 18px;
-  scrollbar-width:none;
-}
+.filters{display:flex;gap:9px;overflow-x:auto;padding:3px 0 18px;scrollbar-width:none}
 .filters::-webkit-scrollbar{display:none}
-
-.filter-btn{
-  flex-shrink:0;
-  padding:10px 16px;
-  border-radius:30px;
-  border:1px solid var(--line);
-  background:rgba(255,255,255,.06);
-  color:#b6c6da;
-  font-size:11px;
-  font-weight:700;
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
-  transition:.2s;
-}
-
-.filter-btn:hover,.filter-btn.active{
-  color:#00111d;
-  border-color:rgba(255,255,255,.55);
-  background:linear-gradient(135deg,#c4f7ff,var(--cyan));
-  box-shadow:0 4px 22px rgba(32,186,255,.22);
-}
-
-/* ANIME CARDS */
-
-.anime-grid{
-  display:grid;
-  grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:23px 16px;
-}
-
-.anime-card{
-  min-width:0;
-  cursor:pointer;
-  padding:7px;
-  border-radius:18px;
-  background:rgba(255,255,255,.035);
-  border:1px solid rgba(255,255,255,.075);
-  backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
-  box-shadow:0 8px 25px rgba(0,0,0,.15);
-  transition:transform .25s,border-color .25s,background .25s;
-}
-
-.anime-card:hover{
-  transform:translateY(-6px);
-  border-color:rgba(128,234,255,.4);
-  background:rgba(255,255,255,.08);
-  box-shadow:0 14px 35px rgba(32,186,255,.12);
-}
-
-.poster-wrap{
-  position:relative;
-  aspect-ratio:2/3;
-  overflow:hidden;
-  border-radius:13px;
-  background:var(--surface);
-  border:1px solid rgba(255,255,255,.12);
-}
-
-.poster-wrap img{
-  width:100%;height:100%;
-  object-fit:cover;
-  display:block;
-  transition:transform .45s;
-}
-
-.anime-card:hover .poster-wrap img{transform:scale(1.07)}
-
-.poster-overlay{
-  position:absolute;
-  inset:35% 0 0;
-  background:linear-gradient(transparent,rgba(0,0,0,.85));
-}
-
-.poster-badge{
-  position:absolute;
-  top:9px;left:9px;
-  padding:7px 10px;
-  border-radius:20px;
-  background:rgba(32,186,255,.82);
-  border:1px solid rgba(255,255,255,.35);
-  backdrop-filter:blur(12px);
-  color:#00111d;
-  font-size:9px;
-  font-weight:900;
-}
-
-.poster-episodes{
-  position:absolute;
-  right:9px;bottom:10px;
-  color:white;
-  font-size:10px;
-  font-weight:800;
-  text-shadow:0 2px 8px #000;
-}
-
-.card-info{padding:11px 3px 5px}
-
-.card-title{
-  font-size:13px;
-  font-weight:800;
-  line-height:1.5;
-  display:-webkit-box;
-  -webkit-line-clamp:2;
-  -webkit-box-orient:vertical;
-  overflow:hidden;
-}
-
-.card-meta{
-  display:flex;
-  justify-content:space-between;
-  gap:8px;
-  margin-top:8px;
-  color:var(--muted);
-  font-size:10px;
-}
-
-/* EMPTY / LOADING */
-
-.empty-state{
-  padding:45px 15px;
-  text-align:center;
-  color:var(--muted);
-  border:1px dashed var(--line);
-  border-radius:16px;
-  font-size:13px;
-  grid-column:1/-1;
-  background:rgba(255,255,255,.025);
-}
-
-.loading{
-  text-align:center;
-  padding:45px 15px;
-  color:var(--cyan);
-  font-size:13px;
-  grid-column:1/-1;
-}
+.filter-btn{flex-shrink:0;padding:10px 16px;border-radius:30px;border:1px solid var(--line);background:#ffffff0f;color:#b6c6da;font-size:11px;font-weight:700}
+.filter-btn:hover,.filter-btn.active{color:#00111d;background:var(--cyan);border-color:#ffffff70}
+.anime-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 15px}
+.anime-card{min-width:0;cursor:pointer;padding:7px;border-radius:17px;background:#ffffff08;border:1px solid #ffffff12;transition:.25s}
+.anime-card:hover{transform:translateY(-6px);border-color:#80eaff66;background:#ffffff12}
+.poster-wrap{position:relative;aspect-ratio:2/3;overflow:hidden;border-radius:12px;background:#101c30}
+.poster-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}
+.anime-card:hover .poster-wrap img{transform:scale(1.06)}
+.poster-overlay{position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#000d)}
+.poster-badge{position:absolute;top:9px;left:9px;padding:7px 10px;border-radius:20px;background:#20baffdd;color:#00111d;font-size:9px;font-weight:900}
+.poster-episodes{position:absolute;right:9px;bottom:10px;font-size:10px;font-weight:800}
+.card-info{padding:10px 3px 5px}.card-title{font-size:13px;font-weight:800;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-meta{display:flex;justify-content:space-between;gap:8px;margin-top:8px;color:var(--muted);font-size:10px}
+.empty-state,.loading{padding:40px 15px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:15px;font-size:13px;grid-column:1/-1}
+.loading{color:var(--cyan);border:0}
 
 /* MANGA */
-
-.manga-section{
-  padding:48px 0;
-  border-top:1px solid var(--line);
-  margin-top:30px;
-  background:linear-gradient(180deg,transparent,rgba(32,186,255,.035));
-}
-
-.manga-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:18px;
-}
-
-.manga-card{
-  display:flex;
-  gap:15px;
-  padding:14px;
-  background:rgba(255,255,255,.055);
-  backdrop-filter:blur(25px) saturate(160%);
-  -webkit-backdrop-filter:blur(25px) saturate(160%);
-  border:1px solid var(--line);
-  border-radius:18px;
-  box-shadow:var(--shadow),inset 0 1px 1px rgba(255,255,255,.12);
-  transition:.25s;
-}
-
-.manga-card:hover{
-  border-color:rgba(128,234,255,.5);
-  background:rgba(255,255,255,.1);
-  transform:translateY(-4px);
-}
-
-.manga-card img{
-  width:95px;
-  aspect-ratio:2/3;
-  object-fit:cover;
-  border-radius:10px;
-}
-
-.manga-info{
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  gap:9px;
-  min-width:0;
-}
-
-.manga-info h3{font-size:13px;line-height:1.5}
-.manga-info p{font-size:10px;color:var(--muted)}
+.manga-section{padding:45px 0;border-top:1px solid var(--line);margin-top:30px;background:linear-gradient(180deg,transparent,#20baff08)}
+.manga-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.manga-card{display:flex;gap:14px;padding:13px;background:#ffffff0d;border:1px solid var(--line);border-radius:17px;transition:.2s}
+.manga-card:hover{border-color:#80eaff66;transform:translateY(-3px)}
+.manga-card img{width:90px;aspect-ratio:2/3;object-fit:cover;border-radius:9px}
+.manga-info{display:flex;flex-direction:column;justify-content:center;gap:9px;min-width:0}
+.manga-info h3{font-size:12px;line-height:1.5}.manga-info p{font-size:10px;color:var(--muted)}
 .manga-info a{font-size:11px;color:var(--cyan);font-weight:800}
 
-/* WATCH PAGE */
+/* WATCHING PAGE */
+.watch-page{min-height:80vh;padding:25px 0 65px}
+.back-button{display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;padding:10px 15px;color:var(--cyan);font-size:11px;font-weight:800;background:#ffffff0d;border:1px solid var(--line);border-radius:30px}
+.watch-hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:20px;margin-bottom:24px;min-height:220px;background:#0a1426}
+.watch-hero-bg{position:absolute;inset:-20px;background-position:center;background-size:cover;filter:blur(4px);opacity:.36}
+.watch-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050914 0%,#050914dd 48%,#05091455 100%)}
+.watch-hero-content{position:relative;z-index:2;display:flex;gap:22px;align-items:center;padding:24px}
+.watch-poster{width:125px;aspect-ratio:2/3;object-fit:cover;border-radius:12px;border:1px solid #ffffff30;box-shadow:0 12px 35px #0008}
+.watch-info{min-width:0}
+.watch-kicker{font-size:10px;color:var(--cyan);font-weight:900;letter-spacing:1.5px;margin-bottom:10px}
+.watch-info h1{font-size:clamp(23px,4vw,37px);font-weight:900;line-height:1.15}
+.watch-meta{font-size:11px;color:#c0ccdc;margin-top:10px;line-height:1.8}
+.watch-description{font-size:12px;color:#a9bad0;line-height:1.8;margin-top:10px;max-width:750px}
+.watch-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.watch-tags span{padding:7px 10px;border-radius:20px;background:#ffffff13;border:1px solid var(--line);color:#c3d2e4;font-size:9px}
 
-.watch-page{min-height:80vh;padding:32px 0 60px}
-
-.back-button{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  margin-bottom:23px;
-  padding:10px 15px;
-  color:var(--cyan);
-  font-size:11px;
-  font-weight:800;
-  background:rgba(255,255,255,.06);
-  border:1px solid var(--line);
-  border-radius:30px;
-  backdrop-filter:blur(15px);
-}
-
-.watch-layout{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 320px;
-  gap:24px;
-  align-items:start;
-}
-
-.player-shell{
-  overflow:hidden;
-  border-radius:20px;
-  border:1px solid var(--line);
-  background:#000;
-  box-shadow:0 15px 55px rgba(0,0,0,.4),0 0 25px rgba(32,186,255,.08);
-}
-
-.video-frame{
-  width:100%;
-  aspect-ratio:16/9;
-  display:block;
-  border:0;
-  background:#000;
-}
-
-.player-placeholder{
-  width:100%;
-  aspect-ratio:16/9;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  gap:12px;
-  color:var(--muted);
-  text-align:center;
-  padding:20px;
-  background:radial-gradient(ellipse,rgba(32,186,255,.09),transparent 70%);
-}
-
+/* PLAYER */
+.watch-layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:22px;align-items:start}
+.player-shell{overflow:hidden;border:1px solid #ffffff1b;border-radius:16px;background:#000;box-shadow:0 15px 50px #0008,0 0 25px #20baff12}
+.video-frame{width:100%;aspect-ratio:16/9;display:block;border:0;background:#000}
+.player-placeholder{width:100%;aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;color:var(--muted);text-align:center;padding:20px;background:radial-gradient(ellipse,#20baff20,transparent 70%)}
 .player-placeholder strong{color:white;font-size:16px}
 .player-placeholder p{font-size:12px}
-
-.server-panel{
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:9px;
-  padding:15px;
-  background:rgba(255,255,255,.055);
-  backdrop-filter:blur(25px);
-  -webkit-backdrop-filter:blur(25px);
-  border:1px solid var(--line);
-  border-top:0;
-  border-radius:0 0 18px 18px;
-}
-
-.server-label{
-  color:var(--muted);
-  font-size:10px;
-  font-weight:800;
-  margin-right:5px;
-}
-
-.server-btn{
-  padding:9px 14px;
-  border:1px solid var(--line);
-  border-radius:25px;
-  background:rgba(255,255,255,.07);
-  color:#c4d1e2;
-  font-size:10px;
-  font-weight:800;
-}
-
-.server-btn.active,.server-btn:hover{
-  color:#00111d;
-  background:var(--cyan);
-  border-color:rgba(255,255,255,.5);
-}
-
-.watch-title{
-  font-size:24px;
-  font-weight:900;
-  margin:21px 0 10px;
-  letter-spacing:-.5px;
-}
-
-.watch-meta{color:var(--muted)}
-
-.watch-description{
-  color:#a9bad0;
-  font-size:12px;
-  line-height:1.9;
-  margin-top:14px;
-}
-
-.watch-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
-
-.watch-tags span{
-  padding:8px 11px;
-  border-radius:20px;
-  background:rgba(255,255,255,.07);
-  border:1px solid var(--line);
-  color:#c3d2e4;
-  font-size:10px;
-  backdrop-filter:blur(15px);
-}
+.player-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;background:#ffffff0b;flex-wrap:wrap}
+.server-panel{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.server-label{color:var(--muted);font-size:9px;font-weight:900;margin-right:3px}
+.server-btn{padding:8px 12px;border:1px solid var(--line);border-radius:22px;background:#ffffff0e;color:#c4d1e2;font-size:10px;font-weight:800}
+.server-btn.active,.server-btn:hover{color:#00111d;background:var(--cyan);border-color:#ffffff70}
+.player-nav{display:flex;gap:7px}
+.player-nav button{padding:8px 11px;border:1px solid var(--line);border-radius:20px;background:#ffffff0d;color:white;font-size:10px;font-weight:800}
+.player-nav button:disabled{opacity:.35;cursor:not-allowed}
+.now-playing{display:flex;align-items:center;gap:9px;margin-top:17px;padding:13px 15px;background:#ffffff08;border:1px solid var(--line);border-radius:12px}
+.now-playing small{font-size:9px;color:var(--muted);display:block;margin-bottom:4px}
+.now-playing strong{font-size:12px}
+.now-dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);flex-shrink:0}
 
 /* EPISODES */
-
-.episode-panel{
-  padding:18px;
-  border:1px solid var(--line);
-  border-radius:18px;
-  background:rgba(255,255,255,.055);
-  backdrop-filter:blur(25px) saturate(160%);
-  -webkit-backdrop-filter:blur(25px) saturate(160%);
-  box-shadow:var(--shadow),inset 0 1px 1px rgba(255,255,255,.1);
-}
-
-.episode-panel h3{font-size:15px;margin-bottom:16px}
-
-.episode-list{
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-  max-height:580px;
-  overflow-y:auto;
-  scrollbar-width:thin;
-}
-
-.episode-item{
-  width:100%;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:11px;
-  text-align:left;
-  border:1px solid rgba(255,255,255,.07);
-  border-radius:11px;
-  background:rgba(255,255,255,.055);
-  color:white;
-  transition:.2s;
-}
-
-.episode-item:hover,.episode-item.active{
-  border-color:rgba(128,234,255,.5);
-  background:rgba(32,186,255,.13);
-}
-
-.episode-number{
-  width:32px;height:32px;
-  flex-shrink:0;
-  display:grid;
-  place-items:center;
-  border-radius:9px;
-  background:rgba(128,234,255,.13);
-  color:var(--cyan);
-  font-size:11px;
-  font-weight:900;
-}
-
-.episode-name{font-size:11px;font-weight:700;line-height:1.5}
+.episode-panel{padding:17px;border:1px solid var(--line);border-radius:17px;background:#ffffff0b;box-shadow:var(--shadow)}
+.episode-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.episode-heading h3{font-size:15px}
+.episode-heading span{color:var(--cyan);font-size:10px;font-weight:800}
+.episode-list{display:flex;flex-direction:column;gap:8px;max-height:650px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#20baff66 transparent}
+.episode-item{width:100%;display:flex;align-items:center;gap:10px;padding:8px;text-align:left;border:1px solid #ffffff10;border-radius:12px;background:#ffffff08;color:white;transition:.2s}
+.episode-item:hover,.episode-item.active{border-color:#80eaff77;background:#20baff1b}
+.episode-thumb{width:112px;height:64px;flex-shrink:0;position:relative;overflow:hidden;border-radius:8px;background:#101c30}
+.episode-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.episode-thumb-number{position:absolute;left:6px;bottom:5px;padding:4px 7px;border-radius:5px;background:#000c;color:white;font-size:9px;font-weight:900}
+.episode-details{min-width:0;flex:1}
+.episode-name{font-size:10px;font-weight:800;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.episode-status{color:var(--muted);font-size:8px;margin-top:6px;font-weight:800}
+.episode-item.active .episode-status{color:var(--cyan)}
+.episode-empty{padding:30px 10px;text-align:center;color:var(--muted);font-size:11px}
 
 /* FOOTER */
-
-footer{
-  margin-top:50px;
-  padding:35px 0;
-  border-top:1px solid var(--line);
-  text-align:center;
-  color:var(--muted);
-  font-size:11px;
-  background:rgba(255,255,255,.02);
-}
+footer{margin-top:45px;padding:32px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:11px;background:#ffffff05}
 footer strong{color:var(--cyan)}
 
-/* RESPONSIVE */
-
-@media(max-width:1050px){
-  .anime-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .manga-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-
+@media(max-width:1050px){.anime-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.manga-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.watch-layout{grid-template-columns:minmax(0,1fr) 320px}}
 @media(max-width:760px){
-  .navbar{min-height:65px;flex-wrap:wrap;padding:12px 0}
-  .nav-links{
-    order:3;width:100%;
-    justify-content:space-between;
-    gap:5px;
-    padding:7px;
-    border-radius:30px;
-    background:rgba(255,255,255,.055);
-    border:1px solid var(--line);
-    backdrop-filter:blur(20px);
-  }
-  .nav-links a{font-size:11px;padding:9px 12px}
-  .search-box{width:155px}
-  .logo{font-size:20px}
-  .logo-icon{width:35px;height:35px}
-  .hero{min-height:490px}
-  .hero-content{padding:65px 0 80px}
-  .hero h1{letter-spacing:-1.5px}
-  .anime-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 10px}
-  .anime-card{padding:5px;border-radius:14px}
-  .poster-wrap{border-radius:11px}
-  .card-title{font-size:11px}
-  .watch-layout{grid-template-columns:1fr}
-  .episode-panel{order:2}
-  .manga-grid{grid-template-columns:1fr}
-  .section-title{font-size:20px}
+.navbar{min-height:65px;flex-wrap:wrap;padding:10px 0}
+.nav-links{order:3;width:100%;justify-content:space-between;gap:3px;padding:6px;border-radius:25px;background:#ffffff0d;border:1px solid var(--line)}
+.nav-links a{font-size:10px;padding:9px 10px}
+.search-box{width:145px}.logo{font-size:19px}.logo-icon{width:35px;height:35px}
+.hero{min-height:460px}.hero-content{padding:60px 0 75px}.hero h1{letter-spacing:-1.5px}
+.anime-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 9px}
+.anime-card{padding:5px;border-radius:13px}.poster-wrap{border-radius:10px}.card-title{font-size:11px}
+.watch-layout{grid-template-columns:1fr}.episode-panel{order:2}
+.watch-hero-content{padding:17px;gap:14px}.watch-poster{width:95px}
+.watch-info h1{font-size:23px}.watch-description{font-size:11px}
+.manga-grid{grid-template-columns:1fr}
 }
-
 @media(max-width:420px){
-  .anime-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .search-box{width:135px}
-  .hero{min-height:450px}
-  .hero-description{font-size:12px}
-  .btn{padding:12px 17px}
-}
-
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    scroll-behavior:auto!important;
-    transition-duration:.01ms!important;
-    animation-duration:.01ms!important;
-  }
+.anime-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.search-box{width:130px}.hero{min-height:430px}
+.hero-description{font-size:12px}.btn{padding:12px 16px}
+.episode-thumb{width:100px;height:58px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
-  <div class="container navbar">
-    <a href="/" class="logo">
-      <div class="logo-icon">V</div>
-      VRC <span>ANIME</span>
-    </a>
-
-    <nav class="nav-links">
-      <a href="#home" class="active">Home</a>
-      <a href="#anime">Anime</a>
-      <a href="#latest">Latest</a>
-      <a href="#manga">Manga</a>
-    </nav>
-
-    <div class="search-box">
-      <span>⌕</span>
-      <input id="searchInput" type="search" placeholder="Search anime...">
-    </div>
-  </div>
+<div class="container navbar">
+<a href="/" class="logo"><div class="logo-icon">V</div>VRC <span>ANIME</span></a>
+<nav class="nav-links">
+<a href="#home" class="active">Home</a>
+<a href="#anime">Anime</a>
+<a href="#latest">Latest</a>
+<a href="#manga">Manga</a>
+</nav>
+<div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search anime..."></div>
+</div>
 </header>
 
 <main id="homePage">
+<section class="hero" id="home">
+<div class="hero-backdrop" id="heroBackdrop"></div>
+<div class="hero-content">
+<div class="hero-tag">✦ VRC ANIME ORIGINAL EXPERIENCE</div>
+<h1 id="heroTitle">ENTER ANOTHER <span>WORLD.</span></h1>
+<p class="hero-description" id="heroDescription">Discover your next favourite anime. Explore unforgettable stories, legendary adventures and endless worlds.</p>
+<div class="hero-meta" id="heroMeta"><span>HD EXPERIENCE</span><span>ANIME COLLECTION</span><span>VRC STUDIO</span></div>
+<div class="hero-actions">
+<button class="btn btn-primary" id="heroWatchBtn">▶ Explore Anime</button>
+<a href="#anime" class="btn btn-outline">Browse Collection →</a>
+</div>
+</div>
+</section>
 
-  <section class="hero" id="home">
-    <div class="hero-backdrop" id="heroBackdrop"></div>
+<section class="section container" id="anime">
+<div class="section-heading"><div><h2 class="section-title">Explore <span>Anime</span></h2><p class="section-subtitle">Find your next favourite series.</p></div><span class="view-all" id="animeCount">ANIME COLLECTION</span></div>
+<div class="filters" id="genreFilters"><button class="filter-btn active" data-genre="All">All Anime</button></div>
+<div class="anime-grid" id="animeGrid"><div class="loading">Loading anime collection...</div></div>
+</section>
 
-    <div class="hero-content">
-      <div class="hero-tag">✦ VRC ANIME ORIGINAL EXPERIENCE</div>
+<section class="section container" id="latest">
+<div class="section-heading"><div><h2 class="section-title">Latest <span>Arrivals</span></h2><p class="section-subtitle">Recently added to VRC Anime.</p></div></div>
+<div class="anime-grid" id="latestGrid"><div class="loading">Loading latest anime...</div></div>
+</section>
 
-      <h1 id="heroTitle">ENTER ANOTHER <span>WORLD.</span></h1>
-
-      <p class="hero-description" id="heroDescription">
-        Discover your next favourite anime. Explore unforgettable stories,
-        legendary adventures and endless worlds.
-      </p>
-
-      <div class="hero-meta" id="heroMeta">
-        <span>HD EXPERIENCE</span>
-        <span>ANIME COLLECTION</span>
-        <span>VRC STUDIO</span>
-      </div>
-
-      <div class="hero-actions">
-        <button class="btn btn-primary" id="heroWatchBtn">▶ Explore Anime</button>
-        <a href="#anime" class="btn btn-outline">Browse Collection →</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section container" id="anime">
-    <div class="section-heading">
-      <div>
-        <h2 class="section-title">Explore <span>Anime</span></h2>
-        <p class="section-subtitle">Find your next favourite series.</p>
-      </div>
-      <span class="view-all" id="animeCount">ANIME COLLECTION</span>
-    </div>
-
-    <div class="filters" id="genreFilters">
-      <button class="filter-btn active" data-genre="All">All Anime</button>
-    </div>
-
-    <div class="anime-grid" id="animeGrid">
-      <div class="loading">Loading anime collection...</div>
-    </div>
-  </section>
-
-  <section class="section container" id="latest">
-    <div class="section-heading">
-      <div>
-        <h2 class="section-title">Latest <span>Arrivals</span></h2>
-        <p class="section-subtitle">Recently added to VRC Anime.</p>
-      </div>
-    </div>
-
-    <div class="anime-grid" id="latestGrid">
-      <div class="loading">Loading latest anime...</div>
-    </div>
-  </section>
-
-  <section class="manga-section" id="manga">
-    <div class="container">
-      <div class="section-heading">
-        <div>
-          <h2 class="section-title">VRC <span>Manga Universe</span></h2>
-          <p class="section-subtitle">Original stories from VRC STUDIO.</p>
-        </div>
-      </div>
-
-      <div class="manga-grid">
-
-        <article class="manga-card">
-          <img src="https://globalcomix.com/img/processed/comic-cover/49b7002f09e3756bf592b85eaaee3f9e/249161_3db7b31020e2497b4a82be3c4fb8e832_large.webp" alt="The Last Sin cover" loading="lazy">
-          <div class="manga-info">
-            <h3>THE LAST SIN — PART 1</h3>
-            <p>Dark fantasy • Action • Original Manga</p>
-            <a href="https://globalcomix.com/c/the-last-sin-part-1?s=ED1XqPtAOqOSAVdyaXRpbmdKZXN0ZXI5MjM" target="_blank" rel="noopener">READ MANGA →</a>
-          </div>
-        </article>
-
-        <article class="manga-card">
-          <img src="https://globalcomix-comics-assets-files-thumbnails.nyc3.cdn.digitaloceanspaces.com/58867/14010549_2305d0c1f9f1c098d78fd0681ceddc6a.png" alt="The Color of Your Silence cover" loading="lazy">
-          <div class="manga-info">
-            <h3>THE COLOR OF YOUR SILENCE</h3>
-            <p>Romance • Drama • Original Manga</p>
-            <a href="https://globalcomix.com/c/the-color-of-your-silence/r/4a071047-46cc-4fe4-a70f-45847b5b02bc?s=EME_R11yR0CRAVZSQ1N0dWRpbzEyMjAwOQ" target="_blank" rel="noopener">READ MANGA →</a>
-          </div>
-        </article>
-
-        <article class="manga-card">
-          <img src="https://globalcomix.com/img/processed/comic-cover/49b7002f09e3756bf592b85eaaee3f9e/252573_4ea2ebe830fd9a724c7e303819ffa0d6_large.webp" alt="The World Beyond Zero cover" loading="lazy">
-          <div class="manga-info">
-            <h3>THE WORLD BEYOND ZERO</h3>
-            <p>Fantasy • Adventure • Original Manga</p>
-            <a href="https://globalcomix.com/c/the-world-beyond-zero?s=ELVlRTbTC0P9AVZSQ1N0dWRpbzEyMjAwOQ" target="_blank" rel="noopener">READ MANGA →</a>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
+<section class="manga-section" id="manga">
+<div class="container">
+<div class="section-heading"><div><h2 class="section-title">VRC <span>Manga Universe</span></h2><p class="section-subtitle">Original stories from VRC STUDIO.</p></div></div>
+<div class="manga-grid">
+<article class="manga-card">
+<img src="https://globalcomix.com/img/processed/comic-cover/49b7002f09e3756bf592b85eaaee3f9e/249161_3db7b31020e2497b4a82be3c4fb8e832_large.webp" alt="The Last Sin cover" loading="lazy">
+<div class="manga-info"><h3>THE LAST SIN — PART 1</h3><p>Dark fantasy • Action • Original Manga</p><a href="https://globalcomix.com/c/the-last-sin-part-1?s=ED1XqPtAOqOSAVdyaXRpbmdKZXN0ZXI5MjM" target="_blank" rel="noopener">READ MANGA →</a></div>
+</article>
+<article class="manga-card">
+<img src="https://globalcomix-comics-assets-files-thumbnails.nyc3.cdn.digitaloceanspaces.com/58867/14010549_2305d0c1f9f1c098d78fd0681ceddc6a.png" alt="The Color of Your Silence cover" loading="lazy">
+<div class="manga-info"><h3>THE COLOR OF YOUR SILENCE</h3><p>Romance • Drama • Original Manga</p><a href="https://globalcomix.com/c/the-color-of-your-silence/r/4a071047-46cc-4fe4-a70f-45847b5b02bc?s=EME_R11yR0CRAVZSQ1N0dWRpbzEyMjAwOQ" target="_blank" rel="noopener">READ MANGA →</a></div>
+</article>
+<article class="manga-card">
+<img src="https://globalcomix.com/img/processed/comic-cover/49b7002f09e3756bf592b85eaaee3f9e/252573_4ea2ebe830fd9a724c7e303819ffa0d6_large.webp" alt="The World Beyond Zero cover" loading="lazy">
+<div class="manga-info"><h3>THE WORLD BEYOND ZERO</h3><p>Fantasy • Adventure • Original Manga</p><a href="https://globalcomix.com/c/the-world-beyond-zero?s=ELVlRTbTC0P9AVZSQ1N0dWRpbzEyMjAwOQ" target="_blank" rel="noopener">READ MANGA →</a></div>
+</article>
+</div>
+</div>
+</section>
 </main>
 
 <main id="watchPage" class="watch-page hidden">
-  <div class="container">
+<div class="container">
+<button class="back-button" id="backHomeBtn">← BACK TO HOMEPAGE</button>
 
-    <button class="back-button" id="backHomeBtn">← BACK TO HOMEPAGE</button>
+<section class="watch-hero">
+<div class="watch-hero-bg" id="watchHeroBg"></div>
+<div class="watch-hero-content">
+<img class="watch-poster" id="watchPoster" src="" alt="Anime poster">
+<div class="watch-info">
+<div class="watch-kicker">VRC ANIME • NOW STREAMING</div>
+<h1 id="watchAnimeTitle">Anime Title</h1>
+<div class="watch-meta" id="watchMeta"></div>
+<p class="watch-description" id="watchDescription"></p>
+<div class="watch-tags" id="watchTags"></div>
+</div>
+</div>
+</section>
 
-    <div class="watch-layout">
-      <div class="watch-main">
+<div class="watch-layout">
+<div class="watch-main">
+<div class="player-shell" id="playerShell">
+<div class="player-placeholder"><strong>VRC ANIME PLAYER</strong><p>Select an episode to start watching.</p></div>
+</div>
+<div class="player-toolbar">
+<div class="server-panel" id="serverPanel"><span class="server-label">SELECT SERVER</span><span style="color:#91a7c2;font-size:10px">Select an episode first</span></div>
+<div class="player-nav">
+<button id="prevEpisodeBtn" disabled>← PREV</button>
+<button id="nextEpisodeBtn" disabled>NEXT →</button>
+</div>
+</div>
+<div class="now-playing"><span class="now-dot"></span><div><small>NOW PLAYING</small><strong id="nowPlayingTitle">Select an episode</strong></div></div>
+</div>
 
-        <div class="player-shell" id="playerShell">
-          <div class="player-placeholder" id="playerPlaceholder">
-            <strong>VRC ANIME PLAYER</strong>
-            <p>Select an episode and available server to start watching.</p>
-          </div>
-        </div>
-
-        <div class="server-panel" id="serverPanel">
-          <span class="server-label">SELECT SERVER</span>
-          <span style="color:#91a7c2;font-size:11px">Select an episode first</span>
-        </div>
-
-        <h1 class="watch-title" id="watchTitle">Anime Title</h1>
-        <div class="watch-meta" id="watchMeta"></div>
-        <div class="watch-tags" id="watchTags"></div>
-        <p class="watch-description" id="watchDescription"></p>
-
-      </div>
-
-      <aside class="episode-panel">
-        <h3>Episodes <span style="color:#80eaff">✦</span></h3>
-        <div class="episode-list" id="episodeList">
-          <div class="empty-state">Episodes will appear here.</div>
-        </div>
-      </aside>
-    </div>
-  </div>
+<aside class="episode-panel">
+<div class="episode-heading"><h3>Episode List ✦</h3><span id="episodeCount">0 EPISODES</span></div>
+<div class="episode-list" id="episodeList"><div class="episode-empty">Episodes will appear here.</div></div>
+</aside>
+</div>
+</div>
 </main>
 
-<footer>
-  <div class="container">
-    <strong>VRC ANIME</strong> — Enter Another World.
-    <p style="margin-top:9px">A VRC STUDIO creation • © 2027</p>
-  </div>
-</footer>
+<footer><div class="container"><strong>VRC ANIME</strong> — Enter Another World.<p style="margin-top:9px">A VRC STUDIO creation • © 2027</p></div></footer>
 
 <script>
 const API_URL = "https://vrc-anime-api.m48cfz74gb.workers.dev/catalog";
@@ -927,489 +287,304 @@ let currentServer = 0;
 
 const $ = id => document.getElementById(id);
 
-function esc(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[char]);
+function esc(value){
+return String(value ?? "").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+}
+function getTitle(anime){return anime.title||anime.name||"Untitled Anime"}
+function getPoster(anime){return anime.poster||anime.image||anime.cover||anime.thumbnail||""}
+function getDescription(anime){return anime.description||anime.synopsis||"No description available."}
+function getGenres(anime){
+let value=anime.genres||anime.genre||[];
+if(typeof value==="string")return value.split(/[,|]/).map(x=>x.trim()).filter(Boolean);
+return Array.isArray(value)?value:[];
+}
+function getEpisodes(anime){return Array.isArray(anime.episodes)?anime.episodes:[]}
+function sourceList(episode){
+if(!episode)return [];
+let sources=Array.isArray(episode.sources)?episode.sources:[];
+if(!sources.length&&episode.url)sources=[{name:episode.server||episode.language||"SERVER 1",url:episode.url}];
+return sources.filter(source=>source&&source.url);
+}
+function slugify(text){
+return String(text||"").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+}
+function animeSlug(anime){return slugify(getTitle(anime))}
+function episodeTitle(episode,index){return episode.title||episode.name||`Episode ${index+1}`}
+
+function getEmbedInfo(url){
+if(!url)return null;
+try{
+const parsed=new URL(url);
+const host=parsed.hostname.replace(/^www\./,"");
+if(host.includes("youtube.com")){
+const id=parsed.searchParams.get("v")||parsed.pathname.split("/").filter(Boolean).pop();
+if(id)return {url:"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)};
+}
+if(host==="youtu.be"){
+const id=parsed.pathname.split("/").filter(Boolean)[0];
+if(id)return {url:"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)};
+}
+if(host.includes("vimeo.com")){
+const id=parsed.pathname.split("/").filter(Boolean).pop();
+if(id&&/^\d+$/.test(id))return {url:"https://player.vimeo.com/video/"+id};
+}
+if(host.includes("dailymotion.com")){
+const match=parsed.pathname.match(/video\/([^/?]+)/);
+if(match)return {url:"https://www.dailymotion.com/embed/video/"+match[1]};
+}
+if(host==="dai.ly"){
+const id=parsed.pathname.split("/").filter(Boolean)[0];
+if(id)return {url:"https://www.dailymotion.com/embed/video/"+id};
+}
+if(host.includes("archive.org")){
+const match=parsed.pathname.match(/\/details\/([^/]+)/);
+if(match)return {url:"https://archive.org/embed/"+match[1]};
+}
+if(/\.(mp4|webm|ogg)(\?.*)?$/i.test(parsed.pathname))return {direct:true,url};
+return {external:true,url};
+}catch(error){return {external:true,url}}
 }
 
-function getTitle(anime) {
-  return anime.title || anime.name || "Untitled Anime";
+function showHomepage(){
+$("homePage").classList.remove("hidden");
+$("watchPage").classList.add("hidden");
+window.scrollTo(0,0);
+}
+function showWatchPage(){
+$("homePage").classList.add("hidden");
+$("watchPage").classList.remove("hidden");
+window.scrollTo(0,0);
 }
 
-function getPoster(anime) {
-  return anime.poster || anime.image || anime.cover || anime.thumbnail || "";
+function card(anime){
+const title=getTitle(anime),poster=getPoster(anime);
+const episodes=getEpisodes(anime),genres=getGenres(anime);
+return `
+<article class="anime-card" data-slug="${esc(animeSlug(anime))}">
+<div class="poster-wrap">
+<img src="${esc(poster)}" alt="${esc(title)}" loading="lazy" onerror="this.style.opacity='.15'">
+<div class="poster-overlay"></div>
+<span class="poster-badge">${esc(anime.status||"ANIME")}</span>
+<span class="poster-episodes">${episodes.length} EPISODES</span>
+</div>
+<div class="card-info">
+<div class="card-title">${esc(title)}</div>
+<div class="card-meta"><span>${esc(anime.year||anime.releaseYear||"")}</span><span>${esc(genres[0]||"Anime")}</span></div>
+</div>
+</article>`;
 }
 
-function getDescription(anime) {
-  return anime.description || anime.synopsis || "No description available.";
+function updateHero(){
+const anime=animeList[0];
+if(!anime)return;
+const poster=getPoster(anime);
+$("heroTitle").innerHTML=`${esc(getTitle(anime))} <span>✦</span>`;
+$("heroDescription").textContent=getDescription(anime);
+$("heroBackdrop").style.backgroundImage=poster?`url("${poster.replace(/"/g,"%22")}")`:"";
+const genres=getGenres(anime);
+$("heroMeta").innerHTML=`<span>${esc(anime.year||anime.releaseYear||"ANIME")}</span><span>${esc(genres.slice(0,2).join(" • ")||"VRC COLLECTION")}</span><span>${getEpisodes(anime).length} EPISODES</span>`;
+$("heroWatchBtn").onclick=()=>openAnime(anime);
 }
 
-function getGenres(anime) {
-  let value = anime.genres || anime.genre || [];
-  if (typeof value === "string") {
-    return value.split(/[,|]/).map(x => x.trim()).filter(Boolean);
-  }
-  return Array.isArray(value) ? value : [];
-}
-
-function getEpisodes(anime) {
-  return Array.isArray(anime.episodes) ? anime.episodes : [];
-}
-
-function sourceList(episode) {
-  if (!episode) return [];
-
-  let sources = Array.isArray(episode.sources) ? episode.sources : [];
-
-  if (!sources.length && episode.url) {
-    sources = [{
-      name: episode.server || episode.language || "SERVER 1",
-      url: episode.url
-    }];
-  }
-
-  return sources.filter(source => source && source.url);
-}
-
-function slugify(text) {
-  return String(text || "")
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
-
-function animeSlug(anime) {
-  return slugify(getTitle(anime));
-}
-
-function episodeTitle(episode, index) {
-  return episode.title || episode.name || `Episode ${index + 1}`;
-}
-
-function getEmbedInfo(url) {
-  if (!url) return null;
-
-  try {
-    const parsed = new URL(url);
-    const host = parsed.hostname.replace(/^www\./, "");
-
-    if (host.includes("youtube.com")) {
-      const id = parsed.searchParams.get("v") ||
-        parsed.pathname.split("/").filter(Boolean).pop();
-      if (id) return {
-        url: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id)
-      };
-    }
-
-    if (host === "youtu.be") {
-      const id = parsed.pathname.split("/").filter(Boolean)[0];
-      if (id) return {
-        url: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id)
-      };
-    }
-
-    if (host.includes("vimeo.com")) {
-      const id = parsed.pathname.split("/").filter(Boolean).pop();
-      if (id && /^\d+$/.test(id)) return {
-        url: "https://player.vimeo.com/video/" + id
-      };
-    }
-
-    if (host.includes("dailymotion.com")) {
-      const match = parsed.pathname.match(/video\/([^/?]+)/);
-      if (match) return {
-        url: "https://www.dailymotion.com/embed/video/" + match[1]
-      };
-    }
-
-    if (host === "dai.ly") {
-      const id = parsed.pathname.split("/").filter(Boolean)[0];
-      if (id) return {
-        url: "https://www.dailymotion.com/embed/video/" + id
-      };
-    }
-
-    if (host.includes("archive.org")) {
-      const match = parsed.pathname.match(/\/details\/([^/]+)/);
-      if (match) return {
-        url: "https://archive.org/embed/" + match[1]
-      };
-    }
-
-    if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(parsed.pathname)) {
-      return { direct: true, url };
-    }
-
-    return { external: true, url };
-  } catch (error) {
-    return { external: true, url };
-  }
-}
-
-function showHomepage() {
-  $("homePage").classList.remove("hidden");
-  $("watchPage").classList.add("hidden");
-  window.scrollTo(0, 0);
-}
-
-function showWatchPage() {
-  $("homePage").classList.add("hidden");
-  $("watchPage").classList.remove("hidden");
-  window.scrollTo(0, 0);
-}
-
-function card(anime) {
-  const title = getTitle(anime);
-  const poster = getPoster(anime);
-  const episodes = getEpisodes(anime);
-  const genres = getGenres(anime);
-  const year = anime.year || anime.releaseYear || "";
-
-  return `
-    <article class="anime-card" data-slug="${esc(animeSlug(anime))}">
-      <div class="poster-wrap">
-        <img src="${esc(poster)}"
-          alt="${esc(title)}"
-          loading="lazy"
-          onerror="this.style.opacity='.15'">
-        <div class="poster-overlay"></div>
-        <span class="poster-badge">${esc(anime.status || "ANIME")}</span>
-        <span class="poster-episodes">${episodes.length} EPISODES</span>
-      </div>
-      <div class="card-info">
-        <div class="card-title">${esc(title)}</div>
-        <div class="card-meta">
-          <span>${esc(year)}</span>
-          <span>${esc(genres[0] || "Anime")}</span>
-        </div>
-      </div>
-    </article>
-  `;
-}
-
-function updateHero() {
-  const anime = animeList[0];
-  if (!anime) return;
-
-  const poster = getPoster(anime);
-
-  $("heroTitle").innerHTML = `${esc(getTitle(anime))} <span>✦</span>`;
-  $("heroDescription").textContent = getDescription(anime);
-
-  $("heroBackdrop").style.backgroundImage =
-    poster ? `url("${poster.replace(/"/g, "%22")}")` : "";
-
-  const genres = getGenres(anime);
-  $("heroMeta").innerHTML = `
-    <span>${esc(anime.year || anime.releaseYear || "ANIME")}</span>
-    <span>${esc(genres.slice(0, 2).join(" • ") || "VRC COLLECTION")}</span>
-    <span>${getEpisodes(anime).length} EPISODES</span>
-  `;
-
-  $("heroWatchBtn").onclick = () => openAnime(anime);
-}
-
-function render() {
-  const query = $("searchInput").value.toLowerCase().trim();
-
-  const filtered = animeList.filter(anime => {
-    const title = getTitle(anime).toLowerCase();
-    const genres = getGenres(anime).join(" ").toLowerCase();
-
-    const matchesSearch = title.includes(query) || genres.includes(query);
-    const matchesGenre = activeGenre === "All" ||
-      getGenres(anime).some(g => g.toLowerCase() === activeGenre.toLowerCase());
-
-    return matchesSearch && matchesGenre;
-  });
-
-  $("animeGrid").innerHTML = filtered.length
-    ? filtered.map(card).join("")
-    : `<div class="empty-state">No anime found. Try another search.</div>`;
-
-  const latest = [...animeList].reverse().slice(0, 5);
-
-  $("latestGrid").innerHTML = latest.length
-    ? latest.map(card).join("")
-    : `<div class="empty-state">No anime added yet.</div>`;
-
-  $("animeCount").textContent = `${animeList.length} TITLES`;
-  bindCards();
-}
-
-function buildFilters() {
-  const genres = [...new Set(animeList.flatMap(getGenres))];
-
-  $("genreFilters").innerHTML =
-    `<button class="filter-btn ${activeGenre === "All" ? "active" : ""}" data-genre="All">All Anime</button>` +
-    genres.map(genre => `
-      <button class="filter-btn ${activeGenre === genre ? "active" : ""}"
-        data-genre="${esc(genre)}">${esc(genre)}</button>
-    `).join("");
-
-  $("genreFilters").querySelectorAll("button").forEach(button => {
-    button.addEventListener("click", () => {
-      activeGenre = button.dataset.genre;
-      buildFilters();
-      render();
-    });
-  });
-}
-
-function bindCards() {
-  document.querySelectorAll(".anime-card").forEach(element => {
-    element.addEventListener("click", () => {
-      const anime = animeList.find(item =>
-        animeSlug(item) === element.dataset.slug
-      );
-      if (anime) openAnime(anime);
-    });
-  });
-}
-
-function updateURL(anime, episodeIndex = 0) {
-  const hash = `#/watch/${animeSlug(anime)}/${episodeIndex + 1}`;
-  if (location.hash !== hash) {
-    history.pushState({}, "", hash);
-  }
-}
-
-function openAnime(anime, episodeIndex = 0, updateHistory = true) {
-  if (!anime) return;
-
-  currentAnime = anime;
-  const episodes = getEpisodes(anime);
-
-  if (!episodes.length) {
-    showWatchPage();
-    $("watchTitle").textContent = getTitle(anime);
-    $("watchMeta").innerHTML = "";
-    $("watchDescription").textContent = getDescription(anime);
-    $("watchTags").innerHTML = getGenres(anime)
-      .map(g => `<span>${esc(g)}</span>`).join("");
-    $("episodeList").innerHTML =
-      `<div class="empty-state">Episodes coming soon.</div>`;
-    $("playerShell").innerHTML =
-      `<div class="player-placeholder"><strong>No episodes available</strong><p>Check back later.</p></div>`;
-    $("serverPanel").innerHTML = "";
-    if (updateHistory) updateURL(anime, 0);
-    return;
-  }
-
-  currentEpisodeIndex = Math.max(0, Math.min(episodeIndex, episodes.length - 1));
-
-  showWatchPage();
-
-  $("watchTitle").textContent = getTitle(anime);
-  $("watchDescription").textContent = getDescription(anime);
-
-  const year = anime.year || anime.releaseYear || "";
-  $("watchMeta").innerHTML =
-    `<span style="font-size:11px;color:#91a7c2">${esc(year)} • ${episodes.length} Episodes</span>`;
-
-  $("watchTags").innerHTML = getGenres(anime)
-    .map(g => `<span>${esc(g)}</span>`).join("");
-
-  renderEpisodes();
-  playEpisode(currentEpisodeIndex);
-
-  if (updateHistory) updateURL(anime, currentEpisodeIndex);
-}
-
-function renderEpisodes() {
-  const episodes = getEpisodes(currentAnime);
-
-  $("episodeList").innerHTML = episodes.map((episode, index) => `
-    <button class="episode-item ${index === currentEpisodeIndex ? "active" : ""}"
-      data-episode="${index}">
-      <span class="episode-number">${index + 1}</span>
-      <span class="episode-name">${esc(episodeTitle(episode, index))}</span>
-    </button>
-  `).join("");
-
-  $("episodeList").querySelectorAll(".episode-item").forEach(button => {
-    button.addEventListener("click", () => {
-      const index = Number(button.dataset.episode);
-      playEpisode(index);
-      updateURL(currentAnime, index);
-      renderEpisodes();
-    });
-  });
-}
-
-function playEpisode(index) {
-  const episodes = getEpisodes(currentAnime);
-  const episode = episodes[index];
-
-  if (!episode) return;
-
-  currentEpisodeIndex = index;
-  currentSources = sourceList(episode);
-  currentServer = 0;
-
-  $("playerShell").innerHTML =
-    `<div class="player-placeholder">
-      <strong>${esc(episodeTitle(episode, index))}</strong>
-      <p>Choose an available server below.</p>
-    </div>`;
-
-  renderServers();
-
-  if (currentSources.length) {
-    loadServer(0);
-  } else {
-    $("playerShell").innerHTML =
-      `<div class="player-placeholder">
-        <strong>Video not available</strong>
-        <p>No video source has been added for this episode yet.</p>
-      </div>`;
-  }
-
-  $("watchTitle").textContent =
-    getTitle(currentAnime) + " — " + episodeTitle(episode, index);
-
-  renderEpisodes();
-}
-
-function renderServers() {
-  if (!currentSources.length) {
-    $("serverPanel").innerHTML =
-      `<span class="server-label">NO SERVERS AVAILABLE</span>`;
-    return;
-  }
-
-  $("serverPanel").innerHTML =
-    `<span class="server-label">SELECT SERVER</span>` +
-    currentSources.map((source, index) => `
-      <button class="server-btn ${index === currentServer ? "active" : ""}"
-        data-server="${index}">
-        ${esc(source.name || "SERVER " + (index + 1))}
-      </button>
-    `).join("");
-
-  $("serverPanel").querySelectorAll(".server-btn").forEach(button => {
-    button.addEventListener("click", () => {
-      loadServer(Number(button.dataset.server));
-    });
-  });
-}
-
-function loadServer(index) {
-  const source = currentSources[index];
-  if (!source) return;
-
-  currentServer = index;
-  renderServers();
-
-  const info = getEmbedInfo(source.url);
-  if (!info) return;
-
-  if (info.direct) {
-    $("playerShell").innerHTML = `
-      <video class="video-frame" controls playsinline
-        controlsList="nodownload"
-        src="${esc(info.url)}">
-        Your browser does not support this video.
-      </video>
-    `;
-  } else if (info.external) {
-    $("playerShell").innerHTML = `
-      <div class="player-placeholder">
-        <strong>External video source</strong>
-        <p>This source cannot be embedded here.</p>
-        <a class="btn btn-primary" href="${esc(info.url)}"
-          target="_blank" rel="noopener">OPEN SOURCE ↗</a>
-      </div>
-    `;
-  } else {
-    $("playerShell").innerHTML = `
-      <iframe class="video-frame"
-        src="${esc(info.url)}"
-        title="VRC Anime Video Player"
-        allow="autoplay; fullscreen; picture-in-picture"
-        allowfullscreen
-        referrerpolicy="strict-origin-when-cross-origin">
-      </iframe>
-    `;
-  }
-}
-
-function openHashRoute() {
-  const hash = location.hash;
-
-  if (!hash.startsWith("#/watch/")) {
-    showHomepage();
-    return;
-  }
-
-  const parts = hash.split("/");
-  const slug = parts[2];
-  const episodeNumber = Math.max(1, Number(parts[3]) || 1);
-
-  const anime = animeList.find(item => animeSlug(item) === slug);
-
-  if (anime) {
-    openAnime(anime, episodeNumber - 1, false);
-  } else {
-    showHomepage();
-  }
-}
-
-async function loadCatalogue() {
-  $("animeGrid").innerHTML =
-    `<div class="loading">Loading VRC Anime collection...</div>`;
-
-  let data = null;
-
-  try {
-    const response = await fetch(API_URL, { cache: "no-store" });
-    if (response.ok) data = await response.json();
-  } catch (error) {
-    console.warn("API unavailable:", error);
-  }
-
-  if (!data) {
-    try {
-      const response = await fetch("/catalog.json", { cache: "no-store" });
-      if (response.ok) data = await response.json();
-    } catch (error) {
-      console.warn("Backup catalogue unavailable:", error);
-    }
-  }
-
-  let list = [];
-
-  if (Array.isArray(data)) {
-    list = data;
-  } else if (data) {
-    list = data.anime || data.catalog || data.items || data.data || [];
-  }
-
-  animeList = Array.isArray(list) ? list : [];
-
-  updateHero();
-  buildFilters();
-  render();
-
-  if (location.hash.startsWith("#/watch/")) {
-    openHashRoute();
-  }
-}
-
-$("searchInput").addEventListener("input", render);
-
-$("backHomeBtn").addEventListener("click", () => {
-  history.pushState({}, "", location.pathname + location.search);
-  showHomepage();
+function render(){
+const query=$("searchInput").value.toLowerCase().trim();
+const filtered=animeList.filter(anime=>{
+const title=getTitle(anime).toLowerCase();
+const genres=getGenres(anime).join(" ").toLowerCase();
+return (title.includes(query)||genres.includes(query))&&(activeGenre==="All"||getGenres(anime).some(g=>g.toLowerCase()===activeGenre.toLowerCase()));
 });
+$("animeGrid").innerHTML=filtered.length?filtered.map(card).join(""):`<div class="empty-state">No anime found. Try another search.</div>`;
+const latest=[...animeList].reverse().slice(0,5);
+$("latestGrid").innerHTML=latest.length?latest.map(card).join(""):`<div class="empty-state">No anime added yet.</div>`;
+$("animeCount").textContent=`${animeList.length} TITLES`;
+bindCards();
+}
 
-window.addEventListener("popstate", openHashRoute);
-window.addEventListener("hashchange", openHashRoute);
+function buildFilters(){
+const genres=[...new Set(animeList.flatMap(getGenres))];
+$("genreFilters").innerHTML=`<button class="filter-btn ${activeGenre==="All"?"active":""}" data-genre="All">All Anime</button>`+genres.map(genre=>`<button class="filter-btn ${activeGenre===genre?"active":""}" data-genre="${esc(genre)}">${esc(genre)}</button>`).join("");
+$("genreFilters").querySelectorAll("button").forEach(button=>{
+button.addEventListener("click",()=>{
+activeGenre=button.dataset.genre;
+buildFilters();render();
+});
+});
+}
+function bindCards(){
+document.querySelectorAll(".anime-card").forEach(element=>{
+element.addEventListener("click",()=>{
+const anime=animeList.find(item=>animeSlug(item)===element.dataset.slug);
+if(anime)openAnime(anime);
+});
+});
+}
+function updateURL(anime,episodeIndex=0){
+const hash=`#/watch/${animeSlug(anime)}/${episodeIndex+1}`;
+if(location.hash!==hash)history.pushState({},"",hash);
+}
+
+function openAnime(anime,episodeIndex=0,updateHistory=true){
+if(!anime)return;
+currentAnime=anime;
+const episodes=getEpisodes(anime);
+showWatchPage();
+
+const poster=getPoster(anime);
+$("watchPoster").src=poster;
+$("watchHeroBg").style.backgroundImage=poster?`url("${poster.replace(/"/g,"%22")}")`:"";
+$("watchAnimeTitle").textContent=getTitle(anime);
+$("watchDescription").textContent=getDescription(anime);
+$("watchMeta").textContent=`${anime.year||anime.releaseYear||"Anime"} • ${episodes.length} Episodes`;
+$("watchTags").innerHTML=getGenres(anime).map(g=>`<span>${esc(g)}</span>`).join("");
+$("episodeCount").textContent=`${episodes.length} EPISODES`;
+
+if(!episodes.length){
+currentEpisodeIndex=0;
+$("episodeList").innerHTML=`<div class="episode-empty">Episodes coming soon.</div>`;
+$("playerShell").innerHTML=`<div class="player-placeholder"><strong>No episodes available</strong><p>Check back later.</p></div>`;
+$("serverPanel").innerHTML=`<span class="server-label">NO SERVERS AVAILABLE</span>`;
+$("nowPlayingTitle").textContent="No episodes available";
+$("prevEpisodeBtn").disabled=true;
+$("nextEpisodeBtn").disabled=true;
+if(updateHistory)updateURL(anime,0);
+return;
+}
+currentEpisodeIndex=Math.max(0,Math.min(episodeIndex,episodes.length-1));
+renderEpisodes();
+playEpisode(currentEpisodeIndex);
+if(updateHistory)updateURL(anime,currentEpisodeIndex);
+}
+
+function renderEpisodes(){
+const episodes=getEpisodes(currentAnime);
+const animePoster=getPoster(currentAnime);
+$("episodeList").innerHTML=episodes.map((episode,index)=>{
+const thumbnail=episode.thumbnail||episode.image||episode.poster||animePoster;
+return `
+<button class="episode-item ${index===currentEpisodeIndex?"active":""}" data-episode="${index}">
+<div class="episode-thumb">
+<img src="${esc(thumbnail)}" alt="Episode ${index+1}" loading="lazy"
+onerror="this.onerror=null;this.src='${esc(animePoster)}';">
+<span class="episode-thumb-number">EP ${index+1}</span>
+</div>
+<div class="episode-details">
+<div class="episode-name">${esc(episodeTitle(episode,index))}</div>
+<div class="episode-status">${index===currentEpisodeIndex?"▶ NOW PLAYING":"WATCH EPISODE"}</div>
+</div>
+</button>`;
+}).join("");
+
+$("episodeList").querySelectorAll(".episode-item").forEach(button=>{
+button.addEventListener("click",()=>{
+const index=Number(button.dataset.episode);
+playEpisode(index);
+updateURL(currentAnime,index);
+});
+});
+}
+
+function playEpisode(index){
+const episodes=getEpisodes(currentAnime);
+const episode=episodes[index];
+if(!episode)return;
+
+currentEpisodeIndex=index;
+currentSources=sourceList(episode);
+currentServer=0;
+
+$("nowPlayingTitle").textContent=episodeTitle(episode,index);
+$("prevEpisodeBtn").disabled=index===0;
+$("nextEpisodeBtn").disabled=index===episodes.length-1;
+
+$("playerShell").innerHTML=`<div class="player-placeholder"><strong>${esc(episodeTitle(episode,index))}</strong><p>Loading available video source...</p></div>`;
+renderServers();
+renderEpisodes();
+
+if(currentSources.length)loadServer(0);
+else $("playerShell").innerHTML=`<div class="player-placeholder"><strong>Video not available</strong><p>No video source has been added for this episode yet.</p></div>`;
+}
+
+function renderServers(){
+if(!currentSources.length){
+$("serverPanel").innerHTML=`<span class="server-label">NO SERVERS AVAILABLE</span>`;
+return;
+}
+$("serverPanel").innerHTML=`<span class="server-label">SERVER</span>`+currentSources.map((source,index)=>`
+<button class="server-btn ${index===currentServer?"active":""}" data-server="${index}">${esc(source.name||"SERVER "+(index+1))}</button>
+`).join("");
+$("serverPanel").querySelectorAll(".server-btn").forEach(button=>{
+button.addEventListener("click",()=>loadServer(Number(button.dataset.server)));
+});
+}
+
+function loadServer(index){
+const source=currentSources[index];
+if(!source)return;
+currentServer=index;
+renderServers();
+const info=getEmbedInfo(source.url);
+if(!info)return;
+
+if(info.direct){
+$("playerShell").innerHTML=`<video class="video-frame" controls playsinline controlsList="nodownload" src="${esc(info.url)}">Your browser does not support this video.</video>`;
+}else if(info.external){
+$("playerShell").innerHTML=`<div class="player-placeholder"><strong>External video source</strong><p>This source cannot be embedded here.</p><a class="btn btn-primary" href="${esc(info.url)}" target="_blank" rel="noopener">OPEN SOURCE ↗</a></div>`;
+}else{
+$("playerShell").innerHTML=`<iframe class="video-frame" src="${esc(info.url)}" title="VRC Anime Video Player" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+}
+}
+
+function changeEpisode(step){
+if(!currentAnime)return;
+const next=currentEpisodeIndex+step;
+if(next<0||next>=getEpisodes(currentAnime).length)return;
+playEpisode(next);
+updateURL(currentAnime,next);
+}
+
+function openHashRoute(){
+const hash=location.hash;
+if(!hash.startsWith("#/watch/")){showHomepage();return;}
+const parts=hash.split("/");
+const slug=parts[2];
+const episodeNumber=Math.max(1,Number(parts[3])||1);
+const anime=animeList.find(item=>animeSlug(item)===slug);
+if(anime)openAnime(anime,episodeNumber-1,false);
+else showHomepage();
+}
+
+async function loadCatalogue(){
+$("animeGrid").innerHTML=`<div class="loading">Loading VRC Anime collection...</div>`;
+let data=null;
+try{
+const response=await fetch(API_URL,{cache:"no-store"});
+if(response.ok)data=await response.json();
+}catch(error){console.warn("API unavailable:",error)}
+if(!data){
+try{
+const response=await fetch("/catalog.json",{cache:"no-store"});
+if(response.ok)data=await response.json();
+}catch(error){console.warn("Backup catalogue unavailable:",error)}
+}
+let list=[];
+if(Array.isArray(data))list=data;
+else if(data)list=data.anime||data.catalog||data.items||data.data||[];
+animeList=Array.isArray(list)?list:[];
+updateHero();buildFilters();render();
+if(location.hash.startsWith("#/watch/"))openHashRoute();
+}
+
+$("searchInput").addEventListener("input",render);
+$("backHomeBtn").addEventListener("click",()=>{
+history.pushState({},"",location.pathname+location.search);
+showHomepage();
+});
+$("prevEpisodeBtn").addEventListener("click",()=>changeEpisode(-1));
+$("nextEpisodeBtn").addEventListener("click",()=>changeEpisode(1));
+window.addEventListener("popstate",openHashRoute);
+window.addEventListener("hashchange",openHashRoute);
 
 loadCatalogue();
 </script>
-
 </body>
 </html>
