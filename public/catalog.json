@@ -1,3 +1,4 @@
+
 [
   {
     "title": "Suzume",
@@ -6,9 +7,359 @@
     "description": "A young girl named Suzume discovers mysterious doors connected to disasters across Japan.",
     "episodes": [
       {
-        "title": "Suzume hindi dubbed ",
+        "title": "Suzume hindi dubbed",
         "url": "https://youtu.be/1nNVLA9EGpQ?si=mGiJAm80ZbszRat5"
       }
     ]
+  },
+  {
+    "title": "Attack on Titan",
+    "genre": "Action, Drama, Fantasy",
+    "poster": "https://img.anili.st/media/16498",
+    "description": "Humanity fights for survival behind massive walls against terrifying Titans.",
+    "episodes": []
+  },
+  {
+    "title": "Demon Slayer",
+    "genre": "Action, Adventure, Supernatural",
+    "poster": "https://img.anili.st/media/101922",
+    "description": "Tanjiro becomes a demon slayer to save his sister and avenge his family.",
+    "episodes": []
+  },
+  {
+    "title": "Jujutsu Kaisen",
+    "genre": "Action, Supernatural, Dark Fantasy",
+    "poster": "https://img.anili.st/media/113415",
+    "description": "Yuji Itadori enters the dangerous world of cursed spirits and sorcerers.",
+    "episodes": []
+  },
+  {
+    "title": "Death Note",
+    "genre": "Mystery, Psychological, Thriller",
+    "poster": "https://img.anili.st/media/1535",
+    "description": "A student discovers a mysterious notebook that can kill anyone whose name is written in it.",
+    "episodes": []
+  },
+  {
+    "title": "Naruto",
+    "genre": "Action, Adventure, Comedy",
+    "poster": "https://img.anili.st/media/20",
+    "description": "Naruto dreams of becoming the strongest ninja and earning the respect of his village.",
+    "episodes": []
+  },
+  {
+    "title": "Naruto Shippuden",
+    "genre": "Action, Adventure, Drama",
+    "poster": "https://img.anili.st/media/1735",
+    "description": "Naruto returns stronger and faces dangerous enemies while trying to save his friend.",
+    "episodes": []
+  },
+  {
+    "title": "One Piece",
+    "genre": "Action, Adventure, Fantasy",
+    "poster": "https://img.anili.st/media/21",
+    "description": "Monkey D. Luffy sets sail with his crew in search of the legendary One Piece treasure.",
+    "episodes": []
+  },
+  {
+    "title": "Bleach",
+    "genre": "Action, Supernatural, Adventure",
+    "poster": "https://img.anili.st/media/269",
+    "description": "Ichigo Kurosaki gains the powers of a Soul Reaper and protects humans from evil spirits.",
+    "episodes": []
+  },
+  {
+    "title": "Fullmetal Alchemist Brotherhood",
+    "genre": "Action, Adventure, Drama",
+    "poster": "https://img.anili.st/media/5114",
+    "description": "Two brothers travel across a dangerous world searching for the Philosopher's Stone.",
+    "episodes": []
+  },
+  {
+    "title": "Hunter x Hunter",
+    "genre": "Action, Adventure, Fantasy",
+    "poster": "https://img.anili.st/media/11061",
+    "description": "Gon begins an incredible journey to become a Hunter and find his missing father.",
+    "episodes": []
+  },
+  {
+    "title": "Steins Gate",
+    "genre": "Sci-Fi, Thriller, Drama",
+    "poster": "https://img.anili.st/media/9253",
+    "description": "A group of friends accidentally discovers a way to send messages through time.",
+    "episodes": []
+  },
+  {
+    "title": "Sword Art Online",
+    "genre": "Action, Adventure, Fantasy",
+    "poster": "https://img.anili.st/media/11757",
+    "description": "Players become trapped inside a virtual reality game where death has real consequences.",
+    "episodes": []
+  },
+  {
+    "title": "Tokyo Ghoul",
+    "genre": "Action, Horror, Supernatural",
+    "poster": "https://img.anili.st/media/20605",
+    "description": "A college student becomes half-ghoul and struggles to survive between humans and monsters.",
+    "episodes": []
+  },
+  {
+    "title": "One Punch Man",
+    "genre": "Action, Comedy, Superhero",
+    "poster": "https://img.anili.st/media/21087",
+    "description": "Saitama is so powerful that he defeats every enemy with a single punch.",
+    "episodes": []
+  },
+  {
+    "title": "Mob Psycho 100",
+    "genre": "Action, Comedy, Supernatural",
+    "poster": "https://img.anili.st/media/21507",
+    "description": "A quiet schoolboy with extraordinary psychic powers tries to live an ordinary life.",
+    "episodes": []
+  },
+  {
+    "title": "Vinland Saga",
+    "genre": "Action, Adventure, Historical",
+    "poster": "https://img.anili.st/media/101348",
+    "description": "A young Viking seeks revenge while discovering the true meaning of war and freedom.",
+    "episodes": []
+  },
+  {
+    "title": "Spy x Family",
+    "genre": "Action, Comedy, Slice of Life",
+    "poster": "https://img.anili.st/media/140960",
+    "description": "A spy creates a fake family, unaware that his daughter is a telepath and his wife is an assassin.",
+    "episodes": []
+  },
+  {
+    "title": "Black Clover",
+    "genre": "Action, Fantasy, Adventure",
+    "poster": "https://img.anili.st/media/97940",
+    "description": "Asta, a boy born without magic, dreams of becoming the Wizard King.",
+    "episodes": []
+  },
+  {
+    "title": "Blue Lock",
+    "genre": "Sports, Drama",
+    "poster": "https://img.anili.st/media/137822",
+    "description": "Young football players compete in an intense program to create Japan's ultimate striker.",
+    "episodes": []
+  },
+  {
+    "title": "Dr Stone",
+    "genre": "Adventure, Sci-Fi, Comedy",
+    "poster": "https://img.anili.st/media/105333",
+    "description": "Thousands of years after humanity is petrified, Senku uses science to rebuild civilization.",
+    "episodes": []
+  },
+  {
+    "title": "Re Zero",
+    "genre": "Fantasy, Drama, Thriller",
+    "poster": "https://img.anili.st/media/21355",
+    "description": "Subaru discovers he can return from death in a dangerous fantasy world.",
+    "episodes": []
+  },
+  {
+    "title": "Mushoku Tensei",
+    "genre": "Fantasy, Adventure, Drama",
+    "poster": "https://img.anili.st/media/108465",
+    "description": "A man is reincarnated in a magical world and tries to live his new life without regrets.",
+    "episodes": []
+  },
+  {
+    "title": "That Time I Got Reincarnated as a Slime",
+    "genre": "Fantasy, Adventure, Comedy",
+    "poster": "https://img.anili.st/media/101280",
+    "description": "A man reincarnates as a slime and builds a peaceful nation of monsters.",
+    "episodes": []
+  },
+  {
+    "title": "Overlord",
+    "genre": "Action, Fantasy, Isekai",
+    "poster": "https://img.anili.st/media/20832",
+    "description": "A player remains inside a game world as his powerful undead character.",
+    "episodes": []
+  },
+  {
+    "title": "Konosuba",
+    "genre": "Fantasy, Comedy, Adventure",
+    "poster": "https://img.anili.st/media/21202",
+    "description": "A young man is reincarnated in a fantasy world with a hilariously dysfunctional party.",
+    "episodes": []
+  },
+  {
+    "title": "Code Geass",
+    "genre": "Action, Sci-Fi, Psychological",
+    "poster": "https://img.anili.st/media/1575",
+    "description": "A brilliant young man gains a mysterious power and leads a rebellion against an empire.",
+    "episodes": []
+  },
+  {
+    "title": "Cowboy Bebop",
+    "genre": "Sci-Fi, Action, Adventure",
+    "poster": "https://img.anili.st/media/1",
+    "description": "A crew of bounty hunters travels through space chasing criminals and their pasts.",
+    "episodes": []
+  },
+  {
+    "title": "Monster",
+    "genre": "Mystery, Psychological, Thriller",
+    "poster": "https://img.anili.st/media/19",
+    "description": "A doctor becomes involved in a terrifying mystery surrounding a former patient.",
+    "episodes": []
+  },
+  {
+    "title": "Parasyte The Maxim",
+    "genre": "Horror, Sci-Fi, Action",
+    "poster": "https://img.anili.st/media/20623",
+    "description": "A teenager fights for survival after an alien parasite takes over his hand.",
+    "episodes": []
+  },
+  {
+    "title": "Erased",
+    "genre": "Mystery, Drama, Thriller",
+    "poster": "https://img.anili.st/media/21234",
+    "description": "A young man travels back in time to prevent a series of tragic events.",
+    "episodes": []
+  },
+  {
+    "title": "The Promised Neverland",
+    "genre": "Mystery, Horror, Thriller",
+    "poster": "https://img.anili.st/media/101759",
+    "description": "Children at an orphanage uncover a horrifying secret about their home.",
+    "episodes": []
+  },
+  {
+    "title": "Assassination Classroom",
+    "genre": "Action, Comedy, School",
+    "poster": "https://img.anili.st/media/20755",
+    "description": "Students are tasked with assassinating their extraordinary teacher before graduation.",
+    "episodes": []
+  },
+  {
+    "title": "Your Lie in April",
+    "genre": "Romance, Drama, Music",
+    "poster": "https://img.anili.st/media/20665",
+    "description": "A young pianist rediscovers music and emotion after meeting a spirited violinist.",
+    "episodes": []
+  },
+  {
+    "title": "Horimiya",
+    "genre": "Romance, Comedy, School",
+    "poster": "https://img.anili.st/media/124080",
+    "description": "Two classmates discover each other's hidden sides and develop an unexpected romance.",
+    "episodes": []
+  },
+  {
+    "title": "Kaguya Sama Love Is War",
+    "genre": "Romance, Comedy, Psychological",
+    "poster": "https://img.anili.st/media/101921",
+    "description": "Two brilliant students try to make the other confess their love first.",
+    "episodes": []
+  },
+  {
+    "title": "Toradora",
+    "genre": "Romance, Comedy, Drama",
+    "poster": "https://img.anili.st/media/4224",
+    "description": "Two high-school students help each other pursue their crushes and discover unexpected feelings.",
+    "episodes": []
+  },
+  {
+    "title": "Your Name",
+    "genre": "Romance, Fantasy, Drama",
+    "poster": "https://img.anili.st/media/21519",
+    "description": "Two teenagers mysteriously begin switching bodies and search for a connection across time and distance.",
+    "episodes": []
+  },
+  {
+    "title": "Weathering With You",
+    "genre": "Romance, Fantasy, Drama",
+    "poster": "https://img.anili.st/media/10408",
+    "description": "A runaway boy meets a girl who can mysteriously control the weather.",
+    "episodes": []
+  },
+  {
+    "title": "A Silent Voice",
+    "genre": "Drama, Romance, Slice of Life",
+    "poster": "https://img.anili.st/media/20954",
+    "description": "A former bully tries to make amends with a deaf classmate he once hurt.",
+    "episodes": []
+  },
+  {
+    "title": "Spirited Away",
+    "genre": "Fantasy, Adventure, Family",
+    "poster": "https://img.anili.st/media/199",
+    "description": "A young girl enters a mysterious spirit world and must find a way to save her parents.",
+    "episodes": []
+  },
+  {
+    "title": "Howl's Moving Castle",
+    "genre": "Fantasy, Romance, Adventure",
+    "poster": "https://img.anili.st/media/431",
+    "description": "A young woman cursed with an old body finds refuge in a magical moving castle.",
+    "episodes": []
+  },
+  {
+    "title": "Princess Mononoke",
+    "genre": "Fantasy, Adventure, Drama",
+    "poster": "https://img.anili.st/media/164",
+    "description": "A young warrior becomes caught in a conflict between nature and human civilization.",
+    "episodes": []
+  },
+  {
+    "title": "5 Centimeters per Second",
+    "genre": "Romance, Drama",
+    "poster": "https://img.anili.st/media/1689",
+    "description": "A moving story about distance, memories and love that struggles to survive time.",
+    "episodes": []
+  },
+  {
+    "title": "The Garden of Words",
+    "genre": "Romance, Drama, Slice of Life",
+    "poster": "https://img.anili.st/media/16782",
+    "description": "A student and a mysterious woman form an unusual bond during rainy mornings.",
+    "episodes": []
+  },
+  {
+    "title": "Wolf Children",
+    "genre": "Fantasy, Drama, Slice of Life",
+    "poster": "https://img.anili.st/media/12355",
+    "description": "A mother raises her two children who can transform between human and wolf forms.",
+    "episodes": []
+  },
+  {
+    "title": "My Neighbor Totoro",
+    "genre": "Fantasy, Family, Adventure",
+    "poster": "https://img.anili.st/media/523",
+    "description": "Two sisters discover magical forest spirits while adjusting to their new home.",
+    "episodes": []
+  },
+  {
+    "title": "Kiki's Delivery Service",
+    "genre": "Fantasy, Adventure, Family",
+    "poster": "https://img.anili.st/media/512",
+    "description": "A young witch moves to a new town and starts a delivery service with her flying broom.",
+    "episodes": []
+  },
+  {
+    "title": "Akira",
+    "genre": "Sci-Fi, Action, Thriller",
+    "poster": "https://img.anili.st/media/47",
+    "description": "A biker gang member gains dangerous psychic powers in a futuristic city.",
+    "episodes": []
+  },
+  {
+    "title": "Perfect Blue",
+    "genre": "Psychological, Thriller, Mystery",
+    "poster": "https://img.anili.st/media/437",
+    "description": "A former pop idol's life becomes a disturbing psychological mystery.",
+    "episodes": []
+  },
+  {
+    "title": "Violet Evergarden",
+    "genre": "Drama, Fantasy, Slice of Life",
+    "poster": "https://img.anili.st/media/21827",
+    "description": "A former soldier learns about emotions and love while writing letters for others.",
+    "episodes": []
   }
 ]
