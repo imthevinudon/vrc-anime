@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050b16">
+<meta name="theme-color" content="#070b16">
 <title>VRC Anime — Enter Another World</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,39 +13,36 @@
 
 <style>
 :root{
-  --bg:#050b16;
-  --surface:#0b1628;
-  --panel:#10213a;
+  --bg:#050914;
+  --surface:rgba(255,255,255,.055);
+  --panel:rgba(255,255,255,.075);
   --blue:#20baff;
-  --cyan:#75e5ff;
-  --white:#f3f8ff;
+  --cyan:#80eaff;
+  --white:#f4f8ff;
   --muted:#91a7c2;
-  --line:rgba(255,255,255,.09);
-  --glow:0 0 30px rgba(32,186,255,.22);
+  --line:rgba(255,255,255,.12);
+  --glass:rgba(255,255,255,.07);
+  --glow:0 0 35px rgba(32,186,255,.2);
+  --shadow:0 15px 50px rgba(0,0,0,.3);
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
-
-html{scroll-behavior:smooth}
-
+html{scroll-behavior:smooth;scroll-padding-top:100px}
 body{
-  background:var(--bg);
+  background:
+    radial-gradient(ellipse at 10% 5%,rgba(32,186,255,.13),transparent 35%),
+    radial-gradient(ellipse at 90% 45%,rgba(85,85,255,.10),transparent 35%),
+    var(--bg);
   color:var(--white);
   font-family:Inter,Arial,sans-serif;
   min-height:100vh;
   overflow-x:hidden;
 }
-
 button,input{font:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
-
 .hidden{display:none!important}
-
-.container{
-  width:min(1400px,92%);
-  margin:auto;
-}
+.container{width:min(1400px,92%);margin:auto}
 
 /* HEADER */
 
@@ -52,9 +50,11 @@ header{
   position:sticky;
   top:0;
   z-index:100;
-  background:rgba(5,11,22,.82);
-  backdrop-filter:blur(22px);
+  background:rgba(5,11,22,.65);
+  backdrop-filter:blur(30px) saturate(180%);
+  -webkit-backdrop-filter:blur(30px) saturate(180%);
   border-bottom:1px solid var(--line);
+  box-shadow:0 8px 35px rgba(0,0,0,.2);
 }
 
 .navbar{
@@ -76,14 +76,13 @@ header{
 }
 
 .logo-icon{
-  width:39px;
-  height:39px;
-  border-radius:12px;
+  width:40px;height:40px;
+  border-radius:14px;
   display:grid;
   place-items:center;
   color:#00111e;
-  background:linear-gradient(135deg,var(--cyan),var(--blue));
-  box-shadow:var(--glow);
+  background:linear-gradient(135deg,#fff,var(--cyan) 35%,var(--blue));
+  box-shadow:0 0 28px rgba(32,186,255,.35),inset 0 1px 4px #fff;
 }
 
 .logo span{color:var(--cyan)}
@@ -91,28 +90,42 @@ header{
 .nav-links{
   display:flex;
   align-items:center;
-  gap:27px;
+  gap:12px;
 }
 
 .nav-links a{
-  color:#a8b9d0;
-  font-size:13px;
+  color:#b2c1d5;
+  font-size:12px;
   font-weight:700;
-  transition:.2s;
+  padding:11px 15px;
+  border-radius:30px;
+  transition:.25s;
 }
 
-.nav-links a:hover,
-.nav-links a.active{color:var(--cyan)}
+.nav-links a:hover,.nav-links a.active{
+  color:white;
+  background:rgba(255,255,255,.1);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.16);
+}
 
 .search-box{
   display:flex;
   align-items:center;
   gap:9px;
   width:230px;
-  padding:11px 14px;
+  padding:12px 15px;
   border:1px solid var(--line);
   border-radius:30px;
-  background:rgba(255,255,255,.045);
+  background:rgba(255,255,255,.07);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.1);
+  transition:.25s;
+}
+
+.search-box:focus-within{
+  border-color:rgba(128,234,255,.65);
+  box-shadow:0 0 25px rgba(32,186,255,.15);
 }
 
 .search-box input{
@@ -125,13 +138,13 @@ header{
   font-size:12px;
 }
 
-.search-box input::placeholder{color:#7186a2}
+.search-box input::placeholder{color:#8296b0}
 
 /* HERO */
 
 .hero{
   position:relative;
-  min-height:540px;
+  min-height:590px;
   display:flex;
   align-items:center;
   overflow:hidden;
@@ -141,12 +154,12 @@ header{
 
 .hero-backdrop{
   position:absolute;
-  inset:-30px;
+  inset:-35px;
   z-index:-2;
   background-size:cover;
   background-position:center 30%;
   filter:blur(5px);
-  opacity:.48;
+  opacity:.55;
   transform:scale(1.06);
   transition:background-image .5s;
 }
@@ -157,14 +170,14 @@ header{
   inset:0;
   z-index:-1;
   background:
-    linear-gradient(90deg,#050b16 0%,rgba(5,11,22,.91) 35%,rgba(5,11,22,.35) 100%),
-    linear-gradient(0deg,#050b16 0%,transparent 65%);
+    linear-gradient(90deg,#050914 0%,rgba(5,9,20,.88) 37%,rgba(5,9,20,.28) 100%),
+    linear-gradient(0deg,#050914 0%,transparent 70%);
 }
 
 .hero-content{
   width:min(1400px,92%);
   margin:auto;
-  padding:80px 0 100px;
+  padding:85px 0 105px;
   position:relative;
   z-index:2;
 }
@@ -173,20 +186,23 @@ header{
   display:inline-flex;
   align-items:center;
   gap:8px;
-  padding:8px 13px;
-  border:1px solid rgba(117,229,255,.3);
-  background:rgba(32,186,255,.09);
+  padding:10px 15px;
+  border:1px solid rgba(128,234,255,.35);
+  background:rgba(32,186,255,.12);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
   color:var(--cyan);
   border-radius:30px;
   font-size:10px;
   font-weight:800;
   letter-spacing:1.5px;
-  margin-bottom:22px;
+  margin-bottom:23px;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.16);
 }
 
 .hero h1{
-  max-width:720px;
-  font-size:clamp(38px,6vw,76px);
+  max-width:750px;
+  font-size:clamp(40px,6vw,82px);
   line-height:1.04;
   letter-spacing:-3px;
   font-weight:900;
@@ -198,9 +214,9 @@ header{
 .hero-description{
   max-width:560px;
   margin:20px 0;
-  color:#b3c3d8;
+  color:#c0ccdc;
   font-size:14px;
-  line-height:1.8;
+  line-height:1.9;
 }
 
 .hero-meta{
@@ -208,140 +224,139 @@ header{
   flex-wrap:wrap;
   gap:12px;
   align-items:center;
-  color:#c1d0e3;
-  font-size:12px;
-  margin-bottom:27px;
+  color:#d0d9e8;
+  font-size:11px;
+  margin-bottom:28px;
 }
 
 .hero-meta span{
   padding-right:12px;
   border-right:1px solid #62748b;
 }
-
 .hero-meta span:last-child{border:0}
 
-.hero-actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
 
 .btn{
   display:inline-flex;
   align-items:center;
   justify-content:center;
   gap:9px;
-  padding:14px 22px;
-  border-radius:10px;
+  padding:14px 23px;
+  border-radius:30px;
   border:1px solid transparent;
   font-size:12px;
   font-weight:800;
   transition:.25s;
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
 }
 
 .btn-primary{
   color:#00111d;
-  background:linear-gradient(135deg,var(--cyan),var(--blue));
-  box-shadow:var(--glow);
+  background:linear-gradient(135deg,#baf5ff,var(--cyan),var(--blue));
+  border-color:rgba(255,255,255,.45);
+  box-shadow:0 6px 28px rgba(32,186,255,.28),inset 0 1px 2px #fff;
 }
 
 .btn-primary:hover{
   transform:translateY(-3px);
-  box-shadow:0 0 35px rgba(32,186,255,.4);
+  box-shadow:0 0 38px rgba(32,186,255,.42);
 }
 
 .btn-outline{
   color:white;
-  border-color:rgba(255,255,255,.22);
-  background:rgba(255,255,255,.07);
+  border-color:var(--line);
+  background:rgba(255,255,255,.09);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.12);
 }
 
 .btn-outline:hover{
+  background:rgba(255,255,255,.16);
   border-color:var(--cyan);
-  color:var(--cyan);
 }
 
-/* SECTION */
+/* SECTIONS */
 
-.section{
-  padding:35px 0 25px;
-}
+.section{padding:42px 0 28px}
 
 .section-heading{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:15px;
-  margin-bottom:22px;
+  margin-bottom:23px;
 }
 
 .section-title{
-  font-size:22px;
+  font-size:23px;
   font-weight:900;
-  letter-spacing:-.6px;
+  letter-spacing:-.7px;
 }
 
 .section-title span{color:var(--cyan)}
+.section-subtitle{color:var(--muted);font-size:11px;margin-top:7px}
+.view-all{color:var(--cyan);font-size:11px;font-weight:800}
 
-.section-subtitle{
-  color:var(--muted);
-  font-size:11px;
-  margin-top:6px;
-}
-
-.view-all{
-  color:var(--cyan);
-  font-size:12px;
-  font-weight:800;
-}
-
-/* GENRE FILTERS */
+/* FILTERS */
 
 .filters{
   display:flex;
   gap:9px;
   overflow-x:auto;
-  padding:3px 0 16px;
+  padding:3px 0 18px;
   scrollbar-width:none;
 }
-
 .filters::-webkit-scrollbar{display:none}
 
 .filter-btn{
   flex-shrink:0;
-  padding:9px 15px;
+  padding:10px 16px;
   border-radius:30px;
   border:1px solid var(--line);
-  background:rgba(255,255,255,.035);
-  color:#a9bad0;
+  background:rgba(255,255,255,.06);
+  color:#b6c6da;
   font-size:11px;
   font-weight:700;
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
   transition:.2s;
 }
 
-.filter-btn:hover,
-.filter-btn.active{
+.filter-btn:hover,.filter-btn.active{
   color:#00111d;
-  border-color:var(--cyan);
-  background:var(--cyan);
-  box-shadow:var(--glow);
+  border-color:rgba(255,255,255,.55);
+  background:linear-gradient(135deg,#c4f7ff,var(--cyan));
+  box-shadow:0 4px 22px rgba(32,186,255,.22);
 }
 
-/* ANIME GRID */
+/* ANIME CARDS */
 
 .anime-grid{
   display:grid;
   grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:22px 16px;
+  gap:23px 16px;
 }
 
 .anime-card{
   min-width:0;
   cursor:pointer;
-  transition:transform .25s;
+  padding:7px;
+  border-radius:18px;
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.075);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  box-shadow:0 8px 25px rgba(0,0,0,.15);
+  transition:transform .25s,border-color .25s,background .25s;
 }
 
-.anime-card:hover{transform:translateY(-6px)}
+.anime-card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(128,234,255,.4);
+  background:rgba(255,255,255,.08);
+  box-shadow:0 14px 35px rgba(32,186,255,.12);
+}
 
 .poster-wrap{
   position:relative;
@@ -349,12 +364,11 @@ header{
   overflow:hidden;
   border-radius:13px;
   background:var(--surface);
-  border:1px solid var(--line);
+  border:1px solid rgba(255,255,255,.12);
 }
 
 .poster-wrap img{
-  width:100%;
-  height:100%;
+  width:100%;height:100%;
   object-fit:cover;
   display:block;
   transition:transform .45s;
@@ -365,17 +379,17 @@ header{
 .poster-overlay{
   position:absolute;
   inset:35% 0 0;
-  background:linear-gradient(transparent,rgba(0,0,0,.82));
-  opacity:.8;
+  background:linear-gradient(transparent,rgba(0,0,0,.85));
 }
 
 .poster-badge{
   position:absolute;
-  top:10px;
-  left:10px;
-  padding:6px 9px;
-  border-radius:6px;
-  background:var(--blue);
+  top:9px;left:9px;
+  padding:7px 10px;
+  border-radius:20px;
+  background:rgba(32,186,255,.82);
+  border:1px solid rgba(255,255,255,.35);
+  backdrop-filter:blur(12px);
   color:#00111d;
   font-size:9px;
   font-weight:900;
@@ -383,19 +397,19 @@ header{
 
 .poster-episodes{
   position:absolute;
-  right:9px;
-  bottom:10px;
+  right:9px;bottom:10px;
   color:white;
   font-size:10px;
   font-weight:800;
+  text-shadow:0 2px 8px #000;
 }
 
-.card-info{padding:11px 2px}
+.card-info{padding:11px 3px 5px}
 
 .card-title{
   font-size:13px;
   font-weight:800;
-  line-height:1.45;
+  line-height:1.5;
   display:-webkit-box;
   -webkit-line-clamp:2;
   -webkit-box-orient:vertical;
@@ -406,7 +420,7 @@ header{
   display:flex;
   justify-content:space-between;
   gap:8px;
-  margin-top:7px;
+  margin-top:8px;
   color:var(--muted);
   font-size:10px;
 }
@@ -418,9 +432,10 @@ header{
   text-align:center;
   color:var(--muted);
   border:1px dashed var(--line);
-  border-radius:14px;
+  border-radius:16px;
   font-size:13px;
   grid-column:1/-1;
+  background:rgba(255,255,255,.025);
 }
 
 .loading{
@@ -428,14 +443,16 @@ header{
   padding:45px 15px;
   color:var(--cyan);
   font-size:13px;
+  grid-column:1/-1;
 }
 
 /* MANGA */
 
 .manga-section{
-  padding:45px 0;
+  padding:48px 0;
   border-top:1px solid var(--line);
   margin-top:30px;
+  background:linear-gradient(180deg,transparent,rgba(32,186,255,.035));
 }
 
 .manga-grid{
@@ -447,15 +464,19 @@ header{
 .manga-card{
   display:flex;
   gap:15px;
-  padding:13px;
-  background:linear-gradient(135deg,#10213a,#091426);
+  padding:14px;
+  background:rgba(255,255,255,.055);
+  backdrop-filter:blur(25px) saturate(160%);
+  -webkit-backdrop-filter:blur(25px) saturate(160%);
   border:1px solid var(--line);
-  border-radius:14px;
+  border-radius:18px;
+  box-shadow:var(--shadow),inset 0 1px 1px rgba(255,255,255,.12);
   transition:.25s;
 }
 
 .manga-card:hover{
-  border-color:rgba(32,186,255,.5);
+  border-color:rgba(128,234,255,.5);
+  background:rgba(255,255,255,.1);
   transform:translateY(-4px);
 }
 
@@ -463,7 +484,7 @@ header{
   width:95px;
   aspect-ratio:2/3;
   object-fit:cover;
-  border-radius:8px;
+  border-radius:10px;
 }
 
 .manga-info{
@@ -480,21 +501,21 @@ header{
 
 /* WATCH PAGE */
 
-.watch-page{
-  min-height:80vh;
-  padding:30px 0 60px;
-}
+.watch-page{min-height:80vh;padding:32px 0 60px}
 
 .back-button{
   display:inline-flex;
   align-items:center;
   gap:8px;
-  margin-bottom:22px;
+  margin-bottom:23px;
+  padding:10px 15px;
   color:var(--cyan);
-  font-size:12px;
+  font-size:11px;
   font-weight:800;
-  background:none;
-  border:0;
+  background:rgba(255,255,255,.06);
+  border:1px solid var(--line);
+  border-radius:30px;
+  backdrop-filter:blur(15px);
 }
 
 .watch-layout{
@@ -506,10 +527,10 @@ header{
 
 .player-shell{
   overflow:hidden;
-  border-radius:15px;
+  border-radius:20px;
   border:1px solid var(--line);
   background:#000;
-  box-shadow:0 15px 50px rgba(0,0,0,.35);
+  box-shadow:0 15px 55px rgba(0,0,0,.4),0 0 25px rgba(32,186,255,.08);
 }
 
 .video-frame{
@@ -531,6 +552,7 @@ header{
   color:var(--muted);
   text-align:center;
   padding:20px;
+  background:radial-gradient(ellipse,rgba(32,186,255,.09),transparent 70%);
 }
 
 .player-placeholder strong{color:white;font-size:16px}
@@ -542,9 +564,12 @@ header{
   flex-wrap:wrap;
   gap:9px;
   padding:15px;
-  background:var(--surface);
+  background:rgba(255,255,255,.055);
+  backdrop-filter:blur(25px);
+  -webkit-backdrop-filter:blur(25px);
   border:1px solid var(--line);
   border-top:0;
+  border-radius:0 0 18px 18px;
 }
 
 .server-label{
@@ -555,64 +580,62 @@ header{
 }
 
 .server-btn{
-  padding:9px 13px;
+  padding:9px 14px;
   border:1px solid var(--line);
-  border-radius:7px;
-  background:#12243b;
-  color:#b8c9dc;
+  border-radius:25px;
+  background:rgba(255,255,255,.07);
+  color:#c4d1e2;
   font-size:10px;
   font-weight:800;
 }
 
-.server-btn.active,
-.server-btn:hover{
+.server-btn.active,.server-btn:hover{
   color:#00111d;
   background:var(--cyan);
-  border-color:var(--cyan);
+  border-color:rgba(255,255,255,.5);
 }
 
 .watch-title{
   font-size:24px;
   font-weight:900;
-  margin:20px 0 10px;
+  margin:21px 0 10px;
+  letter-spacing:-.5px;
 }
+
+.watch-meta{color:var(--muted)}
 
 .watch-description{
   color:#a9bad0;
   font-size:12px;
-  line-height:1.8;
-  margin-top:12px;
+  line-height:1.9;
+  margin-top:14px;
 }
 
-.watch-tags{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:12px;
-}
+.watch-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
 
 .watch-tags span{
-  padding:7px 10px;
-  border-radius:6px;
-  background:#10243b;
+  padding:8px 11px;
+  border-radius:20px;
+  background:rgba(255,255,255,.07);
   border:1px solid var(--line);
-  color:#b9cce0;
+  color:#c3d2e4;
   font-size:10px;
+  backdrop-filter:blur(15px);
 }
 
-/* EPISODE PANEL */
+/* EPISODES */
 
 .episode-panel{
-  padding:17px;
+  padding:18px;
   border:1px solid var(--line);
-  border-radius:14px;
-  background:var(--surface);
+  border-radius:18px;
+  background:rgba(255,255,255,.055);
+  backdrop-filter:blur(25px) saturate(160%);
+  -webkit-backdrop-filter:blur(25px) saturate(160%);
+  box-shadow:var(--shadow),inset 0 1px 1px rgba(255,255,255,.1);
 }
 
-.episode-panel h3{
-  font-size:15px;
-  margin-bottom:15px;
-}
+.episode-panel h3{font-size:15px;margin-bottom:16px}
 
 .episode-list{
   display:flex;
@@ -620,6 +643,7 @@ header{
   gap:8px;
   max-height:580px;
   overflow-y:auto;
+  scrollbar-width:thin;
 }
 
 .episode-item{
@@ -629,49 +653,43 @@ header{
   gap:12px;
   padding:11px;
   text-align:left;
-  border:1px solid transparent;
-  border-radius:9px;
-  background:#10213a;
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:11px;
+  background:rgba(255,255,255,.055);
   color:white;
   transition:.2s;
 }
 
-.episode-item:hover,
-.episode-item.active{
-  border-color:var(--blue);
-  background:rgba(32,186,255,.12);
+.episode-item:hover,.episode-item.active{
+  border-color:rgba(128,234,255,.5);
+  background:rgba(32,186,255,.13);
 }
 
 .episode-number{
-  width:31px;
-  height:31px;
+  width:32px;height:32px;
   flex-shrink:0;
   display:grid;
   place-items:center;
-  border-radius:7px;
-  background:#1b3552;
+  border-radius:9px;
+  background:rgba(128,234,255,.13);
   color:var(--cyan);
   font-size:11px;
   font-weight:900;
 }
 
-.episode-name{
-  font-size:11px;
-  font-weight:700;
-  line-height:1.5;
-}
+.episode-name{font-size:11px;font-weight:700;line-height:1.5}
 
 /* FOOTER */
 
 footer{
   margin-top:50px;
-  padding:30px 0;
+  padding:35px 0;
   border-top:1px solid var(--line);
   text-align:center;
   color:var(--muted);
   font-size:11px;
+  background:rgba(255,255,255,.02);
 }
-
 footer strong{color:var(--cyan)}
 
 /* RESPONSIVE */
@@ -683,31 +701,51 @@ footer strong{color:var(--cyan)}
 
 @media(max-width:760px){
   .navbar{min-height:65px;flex-wrap:wrap;padding:12px 0}
-  .nav-links{order:3;width:100%;justify-content:space-between;gap:10px}
-  .nav-links a{font-size:11px}
+  .nav-links{
+    order:3;width:100%;
+    justify-content:space-between;
+    gap:5px;
+    padding:7px;
+    border-radius:30px;
+    background:rgba(255,255,255,.055);
+    border:1px solid var(--line);
+    backdrop-filter:blur(20px);
+  }
+  .nav-links a{font-size:11px;padding:9px 12px}
   .search-box{width:155px}
   .logo{font-size:20px}
-  .logo-icon{width:34px;height:34px}
-  .hero{min-height:480px}
-  .hero-content{padding:65px 0 75px}
+  .logo-icon{width:35px;height:35px}
+  .hero{min-height:490px}
+  .hero-content{padding:65px 0 80px}
   .hero h1{letter-spacing:-1.5px}
-  .anime-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 11px}
+  .anime-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 10px}
+  .anime-card{padding:5px;border-radius:14px}
+  .poster-wrap{border-radius:11px}
   .card-title{font-size:11px}
   .watch-layout{grid-template-columns:1fr}
   .episode-panel{order:2}
   .manga-grid{grid-template-columns:1fr}
-  .section-title{font-size:19px}
+  .section-title{font-size:20px}
 }
 
 @media(max-width:420px){
   .anime-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .search-box{width:135px}
-  .hero{min-height:440px}
+  .hero{min-height:450px}
   .hero-description{font-size:12px}
-  .btn{padding:12px 16px}
+  .btn{padding:12px 17px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+    animation-duration:.01ms!important;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -731,8 +769,6 @@ footer strong{color:var(--cyan)}
   </div>
 </header>
 
-<!-- HOMEPAGE -->
-
 <main id="homePage">
 
   <section class="hero" id="home">
@@ -755,13 +791,8 @@ footer strong{color:var(--cyan)}
       </div>
 
       <div class="hero-actions">
-        <button class="btn btn-primary" id="heroWatchBtn">
-          ▶ Explore Anime
-        </button>
-
-        <a href="#anime" class="btn btn-outline">
-          Browse Collection →
-        </a>
+        <button class="btn btn-primary" id="heroWatchBtn">▶ Explore Anime</button>
+        <a href="#anime" class="btn btn-outline">Browse Collection →</a>
       </div>
     </div>
   </section>
@@ -797,8 +828,6 @@ footer strong{color:var(--cyan)}
     </div>
   </section>
 
-  <!-- MANGA -->
-
   <section class="manga-section" id="manga">
     <div class="container">
       <div class="section-heading">
@@ -811,11 +840,7 @@ footer strong{color:var(--cyan)}
       <div class="manga-grid">
 
         <article class="manga-card">
-          <img
-            src="https://globalcomix.com/img/processed/comic-cover/49b7002f09e3756bf592b85eaaee3f9e/249161_3db7b31020e2497b4a82be3c4fb8e832_large.webp"
-            alt="The Last Sin cover"
-            loading="lazy"
-          >
+          <img src="https://globalcomix.com/img/processed/comic-cover/49b7002f09e3756bf592b85eaaee3f9e/249161_3db7b31020e2497b4a82be3c4fb8e832_large.webp" alt="The Last Sin cover" loading="lazy">
           <div class="manga-info">
             <h3>THE LAST SIN — PART 1</h3>
             <p>Dark fantasy • Action • Original Manga</p>
@@ -824,11 +849,7 @@ footer strong{color:var(--cyan)}
         </article>
 
         <article class="manga-card">
-          <img
-            src="https://globalcomix-comics-assets-files-thumbnails.nyc3.cdn.digitaloceanspaces.com/58867/14010549_2305d0c1f9f1c098d78fd0681ceddc6a.png"
-            alt="The Color of Your Silence cover"
-            loading="lazy"
-          >
+          <img src="https://globalcomix-comics-assets-files-thumbnails.nyc3.cdn.digitaloceanspaces.com/58867/14010549_2305d0c1f9f1c098d78fd0681ceddc6a.png" alt="The Color of Your Silence cover" loading="lazy">
           <div class="manga-info">
             <h3>THE COLOR OF YOUR SILENCE</h3>
             <p>Romance • Drama • Original Manga</p>
@@ -837,11 +858,7 @@ footer strong{color:var(--cyan)}
         </article>
 
         <article class="manga-card">
-          <img
-            src="https://globalcomix.com/img/processed/comic-cover/49b7002f09e3756bf592b85eaaee3f9e/252573_4ea2ebe830fd9a724c7e303819ffa0d6_large.webp"
-            alt="The World Beyond Zero cover"
-            loading="lazy"
-          >
+          <img src="https://globalcomix.com/img/processed/comic-cover/49b7002f09e3756bf592b85eaaee3f9e/252573_4ea2ebe830fd9a724c7e303819ffa0d6_large.webp" alt="The World Beyond Zero cover" loading="lazy">
           <div class="manga-info">
             <h3>THE WORLD BEYOND ZERO</h3>
             <p>Fantasy • Adventure • Original Manga</p>
@@ -852,20 +869,14 @@ footer strong{color:var(--cyan)}
       </div>
     </div>
   </section>
-
 </main>
-
-<!-- DEDICATED ANIME WATCH PAGE -->
 
 <main id="watchPage" class="watch-page hidden">
   <div class="container">
 
-    <button class="back-button" id="backHomeBtn">
-      ← BACK TO HOMEPAGE
-    </button>
+    <button class="back-button" id="backHomeBtn">← BACK TO HOMEPAGE</button>
 
     <div class="watch-layout">
-
       <div class="watch-main">
 
         <div class="player-shell" id="playerShell">
@@ -881,25 +892,19 @@ footer strong{color:var(--cyan)}
         </div>
 
         <h1 class="watch-title" id="watchTitle">Anime Title</h1>
-
         <div class="watch-meta" id="watchMeta"></div>
-
         <div class="watch-tags" id="watchTags"></div>
-
         <p class="watch-description" id="watchDescription"></p>
 
       </div>
 
       <aside class="episode-panel">
-        <h3>Episodes <span style="color:#75e5ff">✦</span></h3>
-
+        <h3>Episodes <span style="color:#80eaff">✦</span></h3>
         <div class="episode-list" id="episodeList">
           <div class="empty-state">Episodes will appear here.</div>
         </div>
       </aside>
-
     </div>
-
   </div>
 </main>
 
@@ -909,6 +914,7 @@ footer strong{color:var(--cyan)}
     <p style="margin-top:9px">A VRC STUDIO creation • © 2027</p>
   </div>
 </footer>
+
 <script>
 const API_URL = "https://vrc-anime-api.m48cfz74gb.workers.dev/catalog";
 
@@ -980,10 +986,6 @@ function animeSlug(anime) {
 
 function episodeTitle(episode, index) {
   return episode.title || episode.name || `Episode ${index + 1}`;
-}
-
-function getEpisodeNumber(episode, index) {
-  return episode.number || episode.episode || index + 1;
 }
 
 function getEmbedInfo(url) {
@@ -1093,8 +1095,9 @@ function updateHero() {
 
   const poster = getPoster(anime);
 
-  $("heroTitle").textContent = getTitle(anime);
+  $("heroTitle").innerHTML = `${esc(getTitle(anime))} <span>✦</span>`;
   $("heroDescription").textContent = getDescription(anime);
+
   $("heroBackdrop").style.backgroundImage =
     poster ? `url("${poster.replace(/"/g, "%22")}")` : "";
 
@@ -1133,7 +1136,6 @@ function render() {
     : `<div class="empty-state">No anime added yet.</div>`;
 
   $("animeCount").textContent = `${animeList.length} TITLES`;
-
   bindCards();
 }
 
@@ -1183,6 +1185,7 @@ function openAnime(anime, episodeIndex = 0, updateHistory = true) {
   if (!episodes.length) {
     showWatchPage();
     $("watchTitle").textContent = getTitle(anime);
+    $("watchMeta").innerHTML = "";
     $("watchDescription").textContent = getDescription(anime);
     $("watchTags").innerHTML = getGenres(anime)
       .map(g => `<span>${esc(g)}</span>`).join("");
@@ -1301,7 +1304,6 @@ function loadServer(index) {
   renderServers();
 
   const info = getEmbedInfo(source.url);
-
   if (!info) return;
 
   if (info.direct) {
